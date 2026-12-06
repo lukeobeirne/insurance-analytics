@@ -22,3 +22,5 @@ This project uses synthetic insurance data and does not represent actual insurer
 
 - [Project scope](docs/project-scope.md)
 - [Analytical investigation plan](docs/investigation-plan.md)
+- [Insurance data model](docs/data-model.md)
+- [Business definitions](docs/business-definitions.md)
