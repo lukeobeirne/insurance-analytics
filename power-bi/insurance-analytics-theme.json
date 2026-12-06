@@ -1,0 +1,19 @@
+{
+  "name": "Insurance Analytics",
+  "dataColors": [
+    "#17324D",
+    "#397A8C",
+    "#7895AE",
+    "#D4A253",
+    "#287D63",
+    "#B54747",
+    "#64748B",
+    "#A8B8C8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17324D",
+  "tableAccent": "#397A8C",
+  "good": "#287D63",
+  "neutral": "#D4A253",
+  "bad": "#B54747"
+}
