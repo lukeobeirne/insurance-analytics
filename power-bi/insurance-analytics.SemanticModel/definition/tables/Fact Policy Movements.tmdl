@@ -1,0 +1,119 @@
+table 'Fact Policy Movements'
+	lineageTag: e3568342-e76b-4e3f-a4f7-bd3052929230
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: a41e669c-885c-4785-85bd-b3ae0d2feb59
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e0638a2-2d09-473e-a532-a7bae82fa24b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eebddbb4-12ef-4dd3-95ab-8a2a5cae8c54
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a61986a-831c-4900-a7a2-bbec16f8ca1e
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 49594fa2-7524-4936-a5c3-8030557552e8
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column opening_in_force
+		dataType: int64
+		formatString: 0
+		lineageTag: 86ff06d3-09a2-489b-aff6-fe4959db8021
+		summarizeBy: none
+		sourceColumn: opening_in_force
+
+		annotation SummarizationSetBy = User
+
+	column new_business_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e80bfb4-cabc-4ca5-9d30-c4c3274f5713
+		summarizeBy: none
+		sourceColumn: new_business_terms
+
+		annotation SummarizationSetBy = User
+
+	column renewal_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b3a156e-f734-4978-b1c1-15f7ffb73afd
+		summarizeBy: none
+		sourceColumn: renewal_terms
+
+		annotation SummarizationSetBy = User
+
+	column cancelled_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dd1276a-cb62-4f46-abda-5ce971947589
+		summarizeBy: none
+		sourceColumn: cancelled_terms
+
+		annotation SummarizationSetBy = User
+
+	column expired_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: ac90390d-64b9-40d2-9c87-64e1f796d731
+		summarizeBy: none
+		sourceColumn: expired_terms
+
+		annotation SummarizationSetBy = User
+
+	column closing_in_force
+		dataType: int64
+		formatString: 0
+		lineageTag: 151e6647-e4e4-4a94-b149-8c0a43fea96a
+		summarizeBy: none
+		sourceColumn: closing_in_force
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Policy Movements' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_policy_movements = Source{[Schema="analytics",Item="pbi_fact_policy_movements"]}[Data]
+				in
+				    analytics_pbi_fact_policy_movements
+
+	annotation PBI_ResultType = Table
+

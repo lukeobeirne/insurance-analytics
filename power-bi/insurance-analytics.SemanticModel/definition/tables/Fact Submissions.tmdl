@@ -1,0 +1,299 @@
+table 'Fact Submissions'
+	lineageTag: 27569116-bbdb-45b1-a763-5d0e20a6ff36
+
+	column submission_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bcf982d9-fa92-49f4-b5af-2f0c3fa9236b
+		summarizeBy: none
+		sourceColumn: submission_id
+
+		annotation SummarizationSetBy = User
+
+	column submission_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0237d3e2-f0ca-4737-bcff-847478ad12bd
+		summarizeBy: none
+		sourceColumn: submission_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column submission_month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 19e5cb7a-847c-433c-9bd1-46d1ab430a51
+		summarizeBy: none
+		sourceColumn: submission_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 110b3080-4d8f-431d-9d90-2520f96e8451
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f6d83d8f-1395-40b1-94a5-3aa32b5049ee
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3bb8df29-ff68-42a0-b126-b9575ac660e9
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 8779bcc2-736e-4577-82eb-a78283a593c8
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column quote_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7d5676a3-8996-4c4f-a938-7d858111c13f
+		summarizeBy: none
+		sourceColumn: quote_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bind_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 50bd094f-1daf-4940-b0be-f78cc296c06e
+		summarizeBy: none
+		sourceColumn: bind_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column decision_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 152e1998-a1aa-4cfa-b94f-d2d3e59a7570
+		summarizeBy: none
+		sourceColumn: decision_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column final_outcome
+		dataType: string
+		lineageTag: 90da1652-89ec-493b-86fd-6c0a73fd519b
+		summarizeBy: none
+		sourceColumn: final_outcome
+
+		annotation SummarizationSetBy = User
+
+	column quoted_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 059c7247-2031-47b8-b3d6-9889703ed27b
+		summarizeBy: none
+		sourceColumn: quoted_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bound_policy_term_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2909d76-4de9-435c-a03e-dc4461ecde1f
+		summarizeBy: none
+		sourceColumn: bound_policy_term_id
+
+		annotation SummarizationSetBy = User
+
+	column bound_inception_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e4a48ccc-dae5-4f08-a307-3238cde61947
+		summarizeBy: none
+		sourceColumn: bound_inception_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bound_initial_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: e0592479-8738-4ea0-906c-5ceb2d023499
+		summarizeBy: none
+		sourceColumn: bound_initial_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bound_insured_value
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: ed686363-d8b0-4bf2-8ad2-c604e2f00a9b
+		summarizeBy: none
+		sourceColumn: bound_insured_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bound_deductible
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 518eef39-b2b4-4fdc-91bd-1d60dbce8e0b
+		summarizeBy: none
+		sourceColumn: bound_deductible
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column submission_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d4848704-da38-44f2-b1d5-c2c2bdff05c9
+		summarizeBy: none
+		sourceColumn: submission_count
+
+		annotation SummarizationSetBy = User
+
+	column quoted_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b650546-1aec-41dc-98b2-4f4d0f2d4889
+		summarizeBy: none
+		sourceColumn: quoted_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a1cb7a17-0cd6-4c06-851a-4ac84ea9af15
+		summarizeBy: none
+		sourceColumn: resolved_count
+
+		annotation SummarizationSetBy = User
+
+	column pending_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4999fecb-1b03-4aad-82fd-8acb3878c63f
+		summarizeBy: none
+		sourceColumn: pending_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_quoted_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a9213bd-a3dc-4dd5-9709-cece48a2e945
+		summarizeBy: none
+		sourceColumn: resolved_quoted_count
+
+		annotation SummarizationSetBy = User
+
+	column bound_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ba0e6ae-9afe-45e2-9d84-981d4f71abd3
+		summarizeBy: none
+		sourceColumn: bound_count
+
+		annotation SummarizationSetBy = User
+
+	column declined_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b6237273-c807-40b9-9459-20dc4b3e8157
+		summarizeBy: none
+		sourceColumn: declined_count
+
+		annotation SummarizationSetBy = User
+
+	column withdrawn_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 541580ef-664c-42ef-98fa-7b46a3225bb2
+		summarizeBy: none
+		sourceColumn: withdrawn_count
+
+		annotation SummarizationSetBy = User
+
+	column expired_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d6d8afcd-f9b8-47af-aa45-742f0fcd184a
+		summarizeBy: none
+		sourceColumn: expired_count
+
+		annotation SummarizationSetBy = User
+
+	column quote_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e2e1492b-065e-4882-89d4-428d3fbffc9a
+		summarizeBy: none
+		sourceColumn: quote_delay_days
+
+		annotation SummarizationSetBy = User
+
+	column decision_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: fe071510-9660-4281-bbfb-804c1569d708
+		summarizeBy: none
+		sourceColumn: decision_delay_days
+
+		annotation SummarizationSetBy = User
+
+	column bind_to_inception_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f62132f3-4273-472d-be13-fc28577d10e9
+		summarizeBy: none
+		sourceColumn: bind_to_inception_days
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Submissions' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_submissions = Source{[Schema="analytics",Item="pbi_fact_submissions"]}[Data]
+				in
+				    analytics_pbi_fact_submissions
+
+	annotation PBI_ResultType = Table
+

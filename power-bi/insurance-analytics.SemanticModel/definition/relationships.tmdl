@@ -1,0 +1,136 @@
+relationship 6c0af295-a8c4-56c9-a4bd-69314b96f55d
+	fromColumn: 'Dim Month'.year
+	toColumn: 'Dim Year'.year
+
+relationship 97010b8d-8fdd-5c10-ad7c-bbe6465dcef9
+	fromColumn: 'Fact Annual Activity'.year
+	toColumn: 'Dim Year'.year
+
+relationship 50e68e3d-3738-5bca-bbdf-7ff83ae7a882
+	fromColumn: 'Fact Profitability'.month_start
+	toColumn: 'Dim Month'.month_start
+
+relationship fdee2477-41bd-5c8b-a7e5-0897fdbab1ad
+	fromColumn: 'Fact Claims'.accident_month
+	toColumn: 'Dim Month'.month_start
+
+relationship 0265610c-3109-5355-87ed-d81d865521c1
+	fromColumn: 'Fact Underwriting Exposure'.month_start
+	toColumn: 'Dim Month'.month_start
+
+relationship c84cc1c7-4632-59ea-8f52-532684fc53e0
+	fromColumn: 'Fact Submissions'.submission_month
+	toColumn: 'Dim Month'.month_start
+
+relationship f42a11b6-7c70-59cc-bb4c-a3c1121edf98
+	fromColumn: 'Fact Renewals'.renewal_month
+	toColumn: 'Dim Month'.month_start
+
+relationship 07154a50-d117-5e74-9de3-335e09156548
+	fromColumn: 'Fact Policy Movements'.month_start
+	toColumn: 'Dim Month'.month_start
+
+relationship 3f135fbb-55fb-5073-8338-e1af4660b846
+	fromColumn: 'Fact Profitability'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship 1256d578-f984-502a-b8ec-c0aba7fd0bca
+	fromColumn: 'Fact Profitability'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 18bdf055-d295-5a8e-a34f-7b7b2ddede90
+	fromColumn: 'Fact Claims'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship a9ae1834-2837-507d-b596-7e0b983123a3
+	fromColumn: 'Fact Claims'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship f81fe4ab-1fb2-52be-864b-8e658eeac8d1
+	fromColumn: 'Fact Claims'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 7cb9246d-615d-57c7-95a2-444117ed1906
+	fromColumn: 'Fact Claims'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship 23b6c6e0-52f4-5264-ac15-aabf850a39a5
+	fromColumn: 'Fact Underwriting Exposure'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship c9e49792-ffbf-527b-befa-71baf39a0c37
+	fromColumn: 'Fact Underwriting Exposure'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 83645842-2d29-5623-94dd-3e0fdba1b246
+	fromColumn: 'Fact Underwriting Exposure'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 81fde001-983d-5320-a6d1-3743d96ae14a
+	fromColumn: 'Fact Underwriting Exposure'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship 7e371c52-c2a9-5a04-aa64-dceca130ef2e
+	fromColumn: 'Fact Submissions'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship d76c73ac-f2e0-5c38-8689-fdc46950f2f4
+	fromColumn: 'Fact Submissions'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship a48c5cb7-0a45-5dab-9e53-73cbbaeea30f
+	fromColumn: 'Fact Submissions'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 54bfb8c4-9ad5-5de1-b8c0-a242c99b0924
+	fromColumn: 'Fact Submissions'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship bf4019aa-bf6b-5559-9b7b-3074411a2ece
+	fromColumn: 'Fact Renewals'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship b4fb3433-9a53-58e6-908d-02d753584937
+	fromColumn: 'Fact Renewals'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 4b35cf2a-4fc5-5178-a801-b7c0ffb4026a
+	fromColumn: 'Fact Renewals'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship a6a162ab-dd2f-5bc0-93df-7dbe4a9abaca
+	fromColumn: 'Fact Renewals'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship 3dc2316b-4eef-5311-9cd0-4a3a9bfe7c41
+	fromColumn: 'Fact Policy Movements'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship 51abe133-7b1e-55c3-8ea6-3c3167482926
+	fromColumn: 'Fact Policy Movements'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 2bc0cfa0-9190-50d0-a4c6-51895bc20d71
+	fromColumn: 'Fact Policy Movements'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 936bd639-71ca-52e5-a785-3fafb8b3c38d
+	fromColumn: 'Fact Policy Movements'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship 7c8c8271-446f-5f56-9bc7-054edaaf2cda
+	fromColumn: 'Fact Annual Activity'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship e21a928e-b00c-5c42-9b80-3b7b39aed462
+	fromColumn: 'Fact Annual Activity'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship ce4853ec-1909-5125-aefb-58b100431434
+	fromColumn: 'Fact Annual Activity'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 2bf8bdf9-dcee-5139-ae79-83e2d280a174
+	fromColumn: 'Fact Annual Activity'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+

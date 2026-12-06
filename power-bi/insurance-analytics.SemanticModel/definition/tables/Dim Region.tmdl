@@ -1,0 +1,48 @@
+table 'Dim Region'
+	lineageTag: 0bff9797-2317-429f-8ea8-52c0849639a8
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b3176b0-12e1-495c-b2ed-21fe8a844412
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column province_code
+		dataType: string
+		lineageTag: 83b4436b-0a14-4e62-ad89-6b03111677bc
+		summarizeBy: none
+		sourceColumn: province_code
+
+		annotation SummarizationSetBy = User
+
+	column province_name
+		dataType: string
+		lineageTag: a982293c-9467-4434-b22b-1318b74e104e
+		summarizeBy: none
+		sourceColumn: province_name
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: 99d7f16a-d467-4832-9369-7147e75bfc7b
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Region' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_region = Source{[Schema="analytics",Item="pbi_dim_region"]}[Data]
+				in
+				    analytics_pbi_dim_region
+
+	annotation PBI_ResultType = Table
+

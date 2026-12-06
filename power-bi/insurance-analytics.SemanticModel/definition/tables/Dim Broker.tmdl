@@ -1,0 +1,40 @@
+table 'Dim Broker'
+	lineageTag: fd599af8-a24c-4656-b144-b078673a0b73
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b934c74-90a2-409c-9046-4ef13e3a63a9
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_code
+		dataType: string
+		lineageTag: c5d8e526-f4cf-4ecc-917a-023a7e3c4fb2
+		summarizeBy: none
+		sourceColumn: broker_code
+
+		annotation SummarizationSetBy = User
+
+	column broker_name
+		dataType: string
+		lineageTag: aa576bb2-7289-4e97-b6c1-24c51d9fa312
+		summarizeBy: none
+		sourceColumn: broker_name
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Broker' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_broker = Source{[Schema="analytics",Item="pbi_dim_broker"]}[Data]
+				in
+				    analytics_pbi_dim_broker
+
+	annotation PBI_ResultType = Table
+

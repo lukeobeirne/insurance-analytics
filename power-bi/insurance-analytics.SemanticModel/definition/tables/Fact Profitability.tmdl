@@ -1,0 +1,219 @@
+table 'Fact Profitability'
+	lineageTag: 9b01b45d-a78f-49ae-94b6-1f38c8aacfff
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 635177fa-c311-4531-ba3b-c151f294e5cc
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0041d950-c3f7-41b7-b2c3-30462b00d6a5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 048e306a-74ed-4832-ac63-f8515a85ff02
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column written_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: ead53a27-3aca-43ac-8a16-0d2919f860b6
+		summarizeBy: none
+		sourceColumn: written_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column earned_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 7679ed76-8daa-4631-a77e-4d393f973d1e
+		summarizeBy: none
+		sourceColumn: earned_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a4c8cd2f-3610-4bea-95d9-7df82816d67b
+		summarizeBy: none
+		sourceColumn: active_days
+
+		annotation SummarizationSetBy = User
+
+	column earned_exposure
+		dataType: double
+		formatString: #,0.000000
+		lineageTag: 3c2fd468-cab3-4f0c-a26f-56796739d071
+		summarizeBy: none
+		sourceColumn: earned_exposure
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_indemnity
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 642010f0-4de6-43c5-8c0a-7aecabc8f2d2
+		summarizeBy: none
+		sourceColumn: paid_indemnity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column indemnity_reserve_movement
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 16cb08a8-e42c-4ed2-83bb-dd0deab98632
+		summarizeBy: none
+		sourceColumn: indemnity_reserve_movement
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_lae
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 09a85330-fa16-4c86-9631-31f94a440c6f
+		summarizeBy: none
+		sourceColumn: paid_lae
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lae_reserve_movement
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 3175f73b-b2ff-4cb1-9c8d-79794b4bde60
+		summarizeBy: none
+		sourceColumn: lae_reserve_movement
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incurred_indemnity
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 81da80ce-962d-4cc9-b9aa-c03e4f871e58
+		summarizeBy: none
+		sourceColumn: incurred_indemnity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incurred_lae
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 7dd74864-3e7a-4c12-923b-2988567328ad
+		summarizeBy: none
+		sourceColumn: incurred_lae
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_incurred
+		dataType: double
+		lineageTag: 23e0194f-548a-457e-888c-caa7661745b5
+		summarizeBy: none
+		sourceColumn: total_incurred
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commission_expense
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: cf991aee-7448-472f-a78b-7a4a53192658
+		summarizeBy: none
+		sourceColumn: commission_expense
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column underwriting_expense
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: d452c187-24cd-4019-8970-372a234f5f06
+		summarizeBy: none
+		sourceColumn: underwriting_expense
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column administration_expense
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 671abe2c-704c-4d94-8a58-6ac76352dc72
+		summarizeBy: none
+		sourceColumn: administration_expense
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_underwriting_expenses
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 33038f5d-1f4b-4479-92d7-b2f376487b1b
+		summarizeBy: none
+		sourceColumn: total_underwriting_expenses
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column underwriting_result
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 31fb4a77-e304-4e1b-94e4-c5c1be9432aa
+		summarizeBy: none
+		sourceColumn: underwriting_result
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Profitability' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_profitability = Source{[Schema="analytics",Item="pbi_fact_profitability"]}[Data]
+				in
+				    analytics_pbi_fact_profitability
+
+	annotation PBI_ResultType = Table
+

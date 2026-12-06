@@ -1,0 +1,31 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dim Year","Dim Month","Dim Product","Dim Region","Dim Broker","Dim Risk","Fact Annual Activity","Fact Claims","Fact Policy Movements","Fact Profitability","Fact Renewals","Fact Submissions","Fact Underwriting Exposure"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim Year'
+ref table 'Dim Month'
+ref table 'Dim Product'
+ref table 'Dim Region'
+ref table 'Dim Broker'
+ref table 'Dim Risk'
+ref table 'Fact Annual Activity'
+ref table 'Fact Claims'
+ref table 'Fact Policy Movements'
+ref table 'Fact Profitability'
+ref table 'Fact Renewals'
+ref table 'Fact Submissions'
+ref table 'Fact Underwriting Exposure'
+
+ref cultureInfo en-CA
+

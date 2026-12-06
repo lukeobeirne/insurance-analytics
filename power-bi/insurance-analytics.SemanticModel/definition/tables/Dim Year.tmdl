@@ -1,0 +1,23 @@
+table 'Dim Year'
+	lineageTag: 134b074b-e409-48ce-9e01-c0f9eb19c6b2
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a7bb55c-c2c3-4f29-a751-6b9ce34cb5cf
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Year' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_year = Source{[Schema="analytics",Item="pbi_dim_year"]}[Data]
+				in
+				    analytics_pbi_dim_year
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,93 @@
+table 'Dim Month'
+	lineageTag: 4cca4e9d-e3fa-4dda-b2e6-ae3cf1ca4567
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 4b3a1564-c5d7-405b-a029-d46b633042b3
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_end
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3b72cd8b-709f-4ae1-ba5b-1986b5ccfece
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a7577b4-13b6-49d4-83d1-b492bbd21ce8
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 809574d0-a75f-450b-82ef-cfdcdac5db59
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2da72567-ccbf-444f-b6d8-195402e65013
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: d1b0275a-0805-4365-a135-da204800b820
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: 41d95870-467d-423b-9206-4ee681cc8602
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_sort
+
+		annotation SummarizationSetBy = User
+
+	column year_month_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13042ebf-3f73-4740-b3db-75ff328d619c
+		summarizeBy: none
+		sourceColumn: year_month_sort
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Month' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_month = Source{[Schema="analytics",Item="pbi_dim_month"]}[Data]
+				in
+				    analytics_pbi_dim_month
+
+	annotation PBI_ResultType = Table
+

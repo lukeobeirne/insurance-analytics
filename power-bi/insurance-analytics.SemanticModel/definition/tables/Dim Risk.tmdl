@@ -1,0 +1,42 @@
+table 'Dim Risk'
+	lineageTag: 75090b82-2478-491a-92d0-9e2c9d6e2524
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 35ac44c3-b5f1-4131-8338-acc0cd378057
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column risk_label
+		dataType: string
+		lineageTag: e4948e80-cfb4-4685-846b-c55f37631761
+		summarizeBy: none
+		sourceColumn: risk_label
+		sortByColumn: risk_sort
+
+		annotation SummarizationSetBy = User
+
+	column risk_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f78de37c-8b4c-43c0-925d-f1d7789a7dff
+		summarizeBy: none
+		sourceColumn: risk_sort
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Risk' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_risk = Source{[Schema="analytics",Item="pbi_dim_risk"]}[Data]
+				in
+				    analytics_pbi_dim_risk
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table 'Dim Product'
+	lineageTag: 8ca3ba55-02e0-4865-b4c8-97800a8281fc
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3edfb86-bbf5-49c4-a000-d15718be83b6
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column product_code
+		dataType: string
+		lineageTag: 2b59380f-5948-46dc-a251-bc7e9e0d0493
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: 9bbfc6d4-753d-4f3c-adeb-b4658bb68160
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column insurance_line
+		dataType: string
+		lineageTag: 68a8b1d0-1e95-4dd8-8e9a-6241de61bd89
+		summarizeBy: none
+		sourceColumn: insurance_line
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_dim_product = Source{[Schema="analytics",Item="pbi_dim_product"]}[Data]
+				in
+				    analytics_pbi_dim_product
+
+	annotation PBI_ResultType = Table
+

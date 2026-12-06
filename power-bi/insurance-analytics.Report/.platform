@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "insurance-analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c31afc9d-66f6-4fac-8d7e-e118ea3adeab"
+  }
+}

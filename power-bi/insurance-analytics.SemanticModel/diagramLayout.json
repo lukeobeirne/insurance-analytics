@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1187.6784697617234,
+            "y": 364.22865454965108
+          },
+          "nodeIndex": "Dim Broker",
+          "nodeLineageTag": "fd599af8-a24c-4656-b144-b078673a0b73",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 899.98966601807138,
+            "y": 305.72895344157916
+          },
+          "nodeIndex": "Dim Month",
+          "nodeLineageTag": "4cca4e9d-e3fa-4dda-b2e6-ae3cf1ca4567",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1415.9251650357287,
+            "y": 784.68703821199665
+          },
+          "nodeIndex": "Dim Product",
+          "nodeLineageTag": "8ca3ba55-02e0-4865-b4c8-97800a8281fc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1039.6762363978376,
+            "y": 786.37478647389617
+          },
+          "nodeIndex": "Dim Region",
+          "nodeLineageTag": "0bff9797-2317-429f-8ea8-52c0849639a8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 328.21979362219986,
+            "y": 464.68419782031651
+          },
+          "nodeIndex": "Dim Risk",
+          "nodeLineageTag": "75090b82-2478-491a-92d0-9e2c9d6e2524",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 309.97029005760442
+          },
+          "nodeIndex": "Dim Year",
+          "nodeLineageTag": "134b074b-e409-48ce-9e01-c0f9eb19c6b2",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 613.95192386889846,
+            "y": 309.76238230615411
+          },
+          "nodeIndex": "Fact Annual Activity",
+          "nodeLineageTag": "64e15035-de9d-423e-94d9-6064ab3c8043",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1476.44611901251,
+            "y": 258.30014488011
+          },
+          "nodeIndex": "Fact Claims",
+          "nodeLineageTag": "fa500dfb-1928-4ce9-8946-a39ef585c586",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 724.66892403821907,
+            "y": -50
+          },
+          "nodeIndex": "Fact Policy Movements",
+          "nodeLineageTag": "e3568342-e76b-4e3f-a4f7-bd3052929230",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1793.8389507608335,
+            "y": 972.7354890015298
+          },
+          "nodeIndex": "Fact Profitability",
+          "nodeLineageTag": "9b01b45d-a78f-49ae-94b6-1f38c8aacfff",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 670.32738816912934,
+            "y": 635.34062738313332
+          },
+          "nodeIndex": "Fact Renewals",
+          "nodeLineageTag": "9d759327-9c83-464f-8362-c6d30593f030",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.7533549940283,
+            "y": 615.43829249979512
+          },
+          "nodeIndex": "Fact Submissions",
+          "nodeLineageTag": "27569116-bbdb-45b1-a763-5d0e20a6ff36",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1174.1548275943589,
+            "y": 1016.4074544587611
+          },
+          "nodeIndex": "Fact Underwriting Exposure",
+          "nodeLineageTag": "ec248fbe-0f15-43c9-9a6b-cda04dc40d7b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 35.723911128792075,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

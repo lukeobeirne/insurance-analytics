@@ -1,0 +1,229 @@
+table 'Fact Claims'
+	lineageTag: fa500dfb-1928-4ce9-8946-a39ef585c586
+
+	column claim_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d302776d-9b17-4924-8079-762f11d10134
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		annotation SummarizationSetBy = User
+
+	column policy_term_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6d83252-3a4f-4a49-8d86-db4dee6b7bc2
+		summarizeBy: none
+		sourceColumn: policy_term_id
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6cafcee-ba07-4813-8090-0f72871e8113
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 205460f5-1cf1-4169-879a-bbec4e670fd8
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c9d74e4-d957-41bb-b1a1-f99f450ad3c6
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 97e38688-0a1d-41ec-8a49-e09a61484943
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column accident_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3882538c-ea46-4ff1-b7b7-6e07db72ec67
+		summarizeBy: none
+		sourceColumn: accident_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column report_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1ded6376-6922-4863-96dc-de437b2a06a7
+		summarizeBy: none
+		sourceColumn: report_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column closure_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b86e6dd5-88c9-4fdc-98e3-edd13792503d
+		summarizeBy: none
+		sourceColumn: closure_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cause_of_loss
+		dataType: string
+		lineageTag: c451d986-8b88-40e2-b09b-b69d0fd3604e
+		summarizeBy: none
+		sourceColumn: cause_of_loss
+
+		annotation SummarizationSetBy = User
+
+	column valuation_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0e20a3c1-ded5-4f9c-808b-ea031e1c60f0
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column paid_indemnity
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: a7a513da-c5c1-4177-a5fd-837cd9eadfc0
+		summarizeBy: none
+		sourceColumn: paid_indemnity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column indemnity_case_reserve
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: a7063898-4054-4008-b3c4-3e32f46a50bf
+		summarizeBy: none
+		sourceColumn: indemnity_case_reserve
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_lae
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 06077002-ead8-485d-92ce-d264fcc2cb72
+		summarizeBy: none
+		sourceColumn: paid_lae
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lae_case_reserve
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: e1c95811-c7bc-4178-8d0a-160370a60b54
+		summarizeBy: none
+		sourceColumn: lae_case_reserve
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incurred_indemnity
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 48239e1e-22e9-4f18-98ca-3863640e1b04
+		summarizeBy: none
+		sourceColumn: incurred_indemnity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incurred_lae
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: b89e02e8-66a6-4368-9285-f9e7ce9d81c0
+		summarizeBy: none
+		sourceColumn: incurred_lae
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reporting_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 793ad259-2921-447e-b7b3-37e545c67611
+		summarizeBy: none
+		sourceColumn: reporting_delay_days
+
+		annotation SummarizationSetBy = User
+
+	column settlement_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 10be792a-60e8-4f6a-8409-d8b8ad7d1c72
+		summarizeBy: none
+		sourceColumn: settlement_days
+
+		annotation SummarizationSetBy = User
+
+	column is_large_loss
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7d5eac72-e8be-48db-90dc-753b56bd99c9
+		summarizeBy: none
+		sourceColumn: is_large_loss
+
+		annotation SummarizationSetBy = User
+
+	column accident_month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: fdfc85b0-fec3-4ebb-96c6-f028bad0ccfd
+		summarizeBy: none
+		sourceColumn: accident_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Fact Claims' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_claims = Source{[Schema="analytics",Item="pbi_fact_claims"]}[Data]
+				in
+				    analytics_pbi_fact_claims
+
+	annotation PBI_ResultType = Table
+

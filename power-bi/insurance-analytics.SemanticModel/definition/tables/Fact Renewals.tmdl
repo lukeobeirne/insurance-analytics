@@ -1,0 +1,312 @@
+table 'Fact Renewals'
+	lineageTag: 9d759327-9c83-464f-8362-c6d30593f030
+
+	column renewal_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c58549a9-4ac8-4117-8a58-9e8aa4ba7ab1
+		summarizeBy: none
+		sourceColumn: renewal_id
+
+		annotation SummarizationSetBy = User
+
+	column prior_policy_term_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58555bc8-5e18-40ec-9266-63452088732a
+		summarizeBy: none
+		sourceColumn: prior_policy_term_id
+
+		annotation SummarizationSetBy = User
+
+	column policy_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b67f54a-e65f-4e62-9c60-adc695d07050
+		summarizeBy: none
+		sourceColumn: policy_id
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cb492ee7-e2b9-447b-8d19-cc30096363e8
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 221946c0-f6e9-4671-bf19-c2700aaa815a
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1f43037-1023-46a9-a546-e63b2fbc7e35
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 1d9269ce-ac85-4e8c-aa5c-70c37a925aa1
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column renewal_due_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 185cc729-f5b9-4f99-adbe-a7a575eb4d95
+		summarizeBy: none
+		sourceColumn: renewal_due_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column renewal_month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 8990f73f-5bbd-4edc-a287-87d07bf65343
+		summarizeBy: none
+		sourceColumn: renewal_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column renewal_outcome
+		dataType: string
+		lineageTag: 25371a56-481f-41d4-9292-6d3fa2577aec
+		summarizeBy: none
+		sourceColumn: renewal_outcome
+
+		annotation SummarizationSetBy = User
+
+	column decision_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b021f2be-0cb6-4c3c-b5b6-5a8ca7a59672
+		summarizeBy: none
+		sourceColumn: decision_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column prior_initial_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 0316292d-38af-4e7b-8458-8baede846c29
+		summarizeBy: none
+		sourceColumn: prior_initial_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewal_offer_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 98605f1a-1805-4d8d-8ca6-c0a3a79bef80
+		summarizeBy: none
+		sourceColumn: renewal_offer_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewed_policy_term_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7c869d1-5420-4d0d-bc7b-0c97cca63f04
+		summarizeBy: none
+		sourceColumn: renewed_policy_term_id
+
+		annotation SummarizationSetBy = User
+
+	column renewed_initial_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 88036df6-98af-4d14-a4d0-be20c56e1f3c
+		summarizeBy: none
+		sourceColumn: renewed_initial_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eligible_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 67fbaf8f-08b2-4fb2-9921-226edccfc22f
+		summarizeBy: none
+		sourceColumn: eligible_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cbc8e707-377c-4ff2-80c0-c95fd43f2b7e
+		summarizeBy: none
+		sourceColumn: resolved_count
+
+		annotation SummarizationSetBy = User
+
+	column pending_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 77219f06-6fd0-4a28-aac0-b7ce51a074cf
+		summarizeBy: none
+		sourceColumn: pending_count
+
+		annotation SummarizationSetBy = User
+
+	column renewed_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fb5419e-0287-4979-a8b3-c4ea7a06a2a0
+		summarizeBy: none
+		sourceColumn: renewed_count
+
+		annotation SummarizationSetBy = User
+
+	column customer_nonrenewal_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef193d2-1f15-4f6f-85da-4413e171027f
+		summarizeBy: none
+		sourceColumn: customer_nonrenewal_count
+
+		annotation SummarizationSetBy = User
+
+	column insurer_nonrenewal_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0095b6ff-1236-4a93-a2b8-d32acf26e2d0
+		summarizeBy: none
+		sourceColumn: insurer_nonrenewal_count
+
+		annotation SummarizationSetBy = User
+
+	column offered_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e58f4e-d775-4e33-ab95-a7a707a67450
+		summarizeBy: none
+		sourceColumn: offered_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_offered_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab0a791-7ada-463e-8e72-50df377d0f04
+		summarizeBy: none
+		sourceColumn: resolved_offered_count
+
+		annotation SummarizationSetBy = User
+
+	column offer_premium_change
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 2f2631d5-da96-4296-8aba-073784558254
+		summarizeBy: none
+		sourceColumn: offer_premium_change
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accepted_premium_change
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: e2575d84-d731-4694-bad1-2133bb31f998
+		summarizeBy: none
+		sourceColumn: accepted_premium_change
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_offered_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 94637029-f8e9-4a16-af37-fe2b1036f219
+		summarizeBy: none
+		sourceColumn: prior_offered_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_accepted_premium
+		dataType: double
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 54dba2b8-d302-4374-8a06-b8bdc73395b2
+		summarizeBy: none
+		sourceColumn: prior_accepted_premium
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column individual_offer_change_pct
+		dataType: double
+		lineageTag: 046bfa4d-1298-464e-a670-eaad67f49a87
+		summarizeBy: none
+		sourceColumn: individual_offer_change_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column offer_change_band
+		dataType: string
+		lineageTag: 062c9b0d-8104-421f-b9ba-5ef507d7b80e
+		summarizeBy: none
+		sourceColumn: offer_change_band
+		sortByColumn: offer_change_band_sort
+
+		annotation SummarizationSetBy = User
+
+	column offer_change_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1583c7b-810b-4a3c-9d0f-87142b18a799
+		summarizeBy: none
+		sourceColumn: offer_change_band_sort
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Renewals' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_renewals = Source{[Schema="analytics",Item="pbi_fact_renewals"]}[Data]
+				in
+				    analytics_pbi_fact_renewals
+
+	annotation PBI_ResultType = Table
+

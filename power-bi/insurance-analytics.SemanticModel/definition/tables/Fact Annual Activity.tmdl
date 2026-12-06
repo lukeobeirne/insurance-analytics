@@ -1,0 +1,90 @@
+table 'Fact Annual Activity'
+	lineageTag: 64e15035-de9d-423e-94d9-6064ab3c8043
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20a097e5-8715-46aa-8a1e-1d2b3c6ee524
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f044b14-d18a-4fa8-965e-0622282eb82f
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed126b30-a261-4061-8a09-07faab67b9ff
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fd57191-808c-4661-bb78-8a3590e61bff
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: 0e615087-6100-41de-8ea6-96b2337c4268
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column active_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: f63304b5-a0c1-47de-9851-9752ab96d289
+		summarizeBy: none
+		sourceColumn: active_terms
+
+		annotation SummarizationSetBy = User
+
+	column cancelled_active_terms
+		dataType: int64
+		formatString: 0
+		lineageTag: f992ff60-dcb0-45ea-8004-a5194d4d7210
+		summarizeBy: none
+		sourceColumn: cancelled_active_terms
+
+		annotation SummarizationSetBy = User
+
+	column opening_boundary_cancellations
+		dataType: int64
+		formatString: 0
+		lineageTag: 896fe44e-0f45-4a5a-84f3-c140ce466b56
+		summarizeBy: none
+		sourceColumn: opening_boundary_cancellations
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Annual Activity' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    analytics_pbi_fact_annual_activity = Source{[Schema="analytics",Item="pbi_fact_annual_activity"]}[Data]
+				in
+				    analytics_pbi_fact_annual_activity
+
+	annotation PBI_ResultType = Table
+
