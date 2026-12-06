@@ -126,6 +126,8 @@ Observed financial relationships do not establish causation.
 
 ## Status
 
-Analytical investigation in progress.
+Financial investigation completed.
 
-The final management report will incorporate verified segment findings, recommendations, limitations and further investigative priorities.
+The [management report](management-report.md) documents verified findings, financial attribution, prioritized recommendations and analytical limitations.
+
+Underlying claims and underwriting hypotheses will be evaluated through IA-002 and IA-003.
