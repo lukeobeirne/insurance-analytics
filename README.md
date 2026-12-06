@@ -29,3 +29,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Source data ingestion](docs/ingestion.md)
 - [Analytical transformations](docs/analytical-transformations.md)
 - [Portfolio profitability analytical layer](docs/portfolio-profitability.md)
+- [Claims experience analytical layer](docs/claims-experience.md)
