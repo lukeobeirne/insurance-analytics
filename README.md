@@ -24,3 +24,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Analytical investigation plan](docs/investigation-plan.md)
 - [Insurance data model](docs/data-model.md)
 - [Business definitions](docs/business-definitions.md)
+- [Database data dictionary](docs/data-dictionary.csv)
