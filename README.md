@@ -30,3 +30,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Analytical transformations](docs/analytical-transformations.md)
 - [Portfolio profitability analytical layer](docs/portfolio-profitability.md)
 - [Claims experience analytical layer](docs/claims-experience.md)
+- [Underwriting and distribution analytical layer](docs/underwriting-performance.md)
