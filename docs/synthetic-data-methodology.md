@@ -268,7 +268,15 @@ Use:
 
 The resulting expense records represent simplified synthetic accruals.
 
-The source expense generation process will calculate its own premium and exposure inputs.
+The source expense generation process calculates earned premium and property-year exposure directly from policy terms and original premium transactions.
+
+Earnings stop at cancellation, scheduled expiry or the valuation boundary. Cancellation credits are not independently prorated.
+
+Aggregate premium and exposure to month, product and province before calculating expenses. Round each expense category to cents after aggregation.
+
+Generate a complete month-product-province-category population, including explicit zero expense records where no relevant business exists.
+
+Commission is earned-premium based rather than a simulation of actual commission cash payments.
 
 Analytical transformations must independently reconcile those inputs.
 
@@ -339,3 +347,23 @@ Distinguish legitimate business variation from actual data quality errors.
 - Known scenario mechanisms limit conclusions about real-world causation.
 
 The dataset is designed for analytical practice, not insurance pricing, reserving or commercial decision-making.
+
+## Reproduction
+
+Run from the repository root:
+
+    python -m src.generation.dataset
+
+This generates all 12 source tables and a manifest under data/raw.
+
+To explicitly regenerate an existing dataset:
+
+    python -m src.generation.dataset --replace
+
+The complete dataset is produced from the shared configuration and generator modules. The generator does not depend on previously exported preview files.
+
+The raw source dataset excludes the derived calendar and monthly earnings tables.
+
+The source manifest records configuration and generator hashes, the Python version, reporting boundaries, file hashes and row counts.
+
+Generated source files are excluded from version control.
