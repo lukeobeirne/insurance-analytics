@@ -14,48 +14,7 @@ BEGIN;
 CREATE TEMP TABLE ia002_age180
 ON COMMIT DROP AS
 
-SELECT
-    c.claim_id,
-
-    c.accident_date + 180 AS observation_date,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type = 'indemnity_payment'
-    ), 0) AS paid_indemnity,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type = 'indemnity_reserve_change'
-    ), 0) AS indemnity_case_reserve,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type = 'lae_payment'
-    ), 0) AS paid_lae,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type = 'lae_reserve_change'
-    ), 0) AS lae_case_reserve,
-
-    COALESCE(
-        c.closure_date <= c.accident_date + 180,
-        FALSE
-    ) AS is_closed
-
-FROM insurance.claims c
-
-LEFT JOIN insurance.claim_transactions tx
-  ON tx.claim_id = c.claim_id
- AND tx.transaction_date <= c.accident_date + 180
-
-WHERE c.accident_date >= DATE '2023-01-01'
-  AND c.accident_date < DATE '2026-01-01'
-  AND EXTRACT(MONTH FROM c.accident_date) <= 6
-  AND c.accident_date + 180 <= DATE '2025-12-31'
-  AND c.report_date <= c.accident_date + 180
-
-GROUP BY
-    c.claim_id,
-    c.accident_date,
-    c.closure_date;
+SELECT * FROM analytics.v_cohort_claim_age180;
 
 
 -- Independent Python comparison at claim level.

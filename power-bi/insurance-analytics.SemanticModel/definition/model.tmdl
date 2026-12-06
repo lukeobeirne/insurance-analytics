@@ -9,9 +9,9 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Dim Year","Dim Month","Dim Product","Dim Region","Dim Broker","Dim Risk","Fact Annual Activity","Fact Claims","Fact Policy Movements","Fact Profitability","Fact Renewals","Fact Submissions","Fact Underwriting Exposure"]
+annotation PBI_QueryOrder = ["Dim Year","Dim Month","Dim Product","Dim Region","Dim Broker","Dim Risk","Fact Annual Activity","Fact Claims","Fact Policy Movements","Fact Profitability","Fact Renewals","Fact Submissions","Fact Underwriting Exposure","Fact Comparable Claims","Fact Comparable Acquisition","Fact Comparable New Business"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
 ref table 'Dim Year'
 ref table 'Dim Month'
@@ -26,6 +26,9 @@ ref table 'Fact Profitability'
 ref table 'Fact Renewals'
 ref table 'Fact Submissions'
 ref table 'Fact Underwriting Exposure'
+ref table 'Fact Comparable Claims'
+ref table 'Fact Comparable Acquisition'
+ref table 'Fact Comparable New Business'
 
 ref cultureInfo en-CA
 

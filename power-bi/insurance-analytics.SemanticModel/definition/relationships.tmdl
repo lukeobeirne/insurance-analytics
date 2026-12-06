@@ -134,3 +134,55 @@ relationship 2bf8bdf9-dcee-5139-ae79-83e2d280a174
 	fromColumn: 'Fact Annual Activity'.risk_segment
 	toColumn: 'Dim Risk'.risk_segment
 
+relationship bdaa0d2d-0428-442c-b06a-70a012a529a2
+	fromColumn: 'Fact Comparable Claims'.year
+	toColumn: 'Dim Year'.year
+
+relationship 3d745c2e-7f33-45e6-ab2c-4f7d5430b1cb
+	fromColumn: 'Fact Comparable Claims'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship b7b51e21-d77c-4b57-843b-3c79419b07c2
+	fromColumn: 'Fact Comparable Claims'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 7eb36ad2-68e3-43e6-9a92-b272b384cad4
+	fromColumn: 'Fact Comparable Acquisition'.year
+	toColumn: 'Dim Year'.year
+
+relationship 49ebe296-3a44-4794-8e59-20d33d3c35d7
+	fromColumn: 'Fact Comparable Acquisition'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship 4729095b-e5d3-4746-9140-4df1b32c2634
+	fromColumn: 'Fact Comparable Acquisition'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 4db21ee4-6f2d-4763-bdd6-5b68d07e4880
+	fromColumn: 'Fact Comparable Acquisition'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship 43df4a4b-c79f-416d-afa6-17c87a6ab828
+	fromColumn: 'Fact Comparable Acquisition'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+
+relationship bc88e437-73c0-49f4-9dba-0aceadd7aefd
+	fromColumn: 'Fact Comparable New Business'.year
+	toColumn: 'Dim Year'.year
+
+relationship a5300ccd-4414-4bd1-a268-b8b10e80878c
+	fromColumn: 'Fact Comparable New Business'.product_id
+	toColumn: 'Dim Product'.product_id
+
+relationship 1a7113a4-c2c9-4a23-b479-148ecb2b0b9b
+	fromColumn: 'Fact Comparable New Business'.region_id
+	toColumn: 'Dim Region'.region_id
+
+relationship 652a94e2-71f1-432d-8680-1b30bbc83aab
+	fromColumn: 'Fact Comparable New Business'.broker_id
+	toColumn: 'Dim Broker'.broker_id
+
+relationship b6310d1d-aef7-41f5-846a-c2dc8f193092
+	fromColumn: 'Fact Comparable New Business'.risk_segment
+	toColumn: 'Dim Risk'.risk_segment
+

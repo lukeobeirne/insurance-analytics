@@ -1,0 +1,235 @@
+table 'Fact Comparable New Business'
+	lineageTag: 615a13e1-a373-48a5-890a-f3c16b8c9e40
+
+	measure 'Cohort New Business Terms' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[policy_term_count]))
+		formatString: #,0
+		displayFolder: 01 Comparable new business
+		lineageTag: 11ddf29f-6bb4-4959-9288-38bc009c642f
+
+	measure 'Cohort New Business Exposure' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[earned_exposure]))
+		formatString: #,0.0000
+		displayFolder: 01 Comparable new business
+		lineageTag: 9633e00a-0030-4420-9fee-07615861fb76
+
+	measure 'Cohort New Business Earned Premium' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[earned_premium]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Comparable new business
+		lineageTag: 0c60d4b1-f62b-422d-b6b9-5cba2acec491
+
+	measure 'Cohort New Business Claims' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[claim_count]))
+		formatString: #,0
+		displayFolder: 01 Comparable new business
+		lineageTag: d4e8577d-fdb8-478b-9b12-e955e2390117
+
+	measure 'Cohort New Business Indemnity' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[incurred_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Comparable new business
+		lineageTag: ef385abb-8604-426e-a9c0-3c0cb4c3909c
+
+	measure 'Cohort New Business LAE' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable New Business'[incurred_lae]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Comparable new business
+		lineageTag: 7c4586ed-b5ca-4167-9423-7a48dfe7342d
+
+	measure 'Cohort New Business Premium per Exposure' = DIVIDE([Cohort New Business Earned Premium], [Cohort New Business Exposure])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Comparable new business ratios
+		lineageTag: f6e45137-503a-4e23-b838-4e5deafe76aa
+
+	measure 'Cohort New Business Frequency per 100' = 100 * DIVIDE([Cohort New Business Claims], [Cohort New Business Exposure])
+		formatString: #,0.00
+		displayFolder: 02 Comparable new business ratios
+		lineageTag: d0a85652-067a-4071-a5a4-ec211c0476b6
+
+	measure 'Cohort New Business Severity' = DIVIDE([Cohort New Business Indemnity], [Cohort New Business Claims])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Comparable new business ratios
+		lineageTag: fea9320a-ff4a-4727-aeba-58ffdded6fc0
+
+	measure 'Cohort New Business Pure Premium' = DIVIDE([Cohort New Business Indemnity], [Cohort New Business Exposure])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Comparable new business ratios
+		lineageTag: b0770a16-3277-4d36-b08a-6b0015b46440
+
+	measure 'Cohort New Business Loss Ratio' = DIVIDE([Cohort New Business Indemnity] + [Cohort New Business LAE], [Cohort New Business Earned Premium])
+		formatString: 0.00%
+		displayFolder: 02 Comparable new business ratios
+		lineageTag: 210f7da2-10aa-4de3-837d-580ffa4a47a9
+
+	column policy_term_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1359c9b-208a-42f2-ad32-8fe401b143b3
+		summarizeBy: none
+		sourceColumn: policy_term_id
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ebfd2f4-d5af-4bb9-b404-bb27a622d844
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f65d3280-1ee4-42c2-8587-1ee0df3b4f6e
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66b614f1-e7d8-4e72-8254-8a68bf754696
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e7e737d5-9839-4308-bfa5-ae08be3a79fe
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: c34946ab-a654-40be-bd29-c2a0e822a1d1
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column coverage_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 34103d4e-fb86-414c-8b2d-3cc6653343ed
+		summarizeBy: none
+		sourceColumn: coverage_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column coverage_end
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: cbdc5c60-8634-4ddc-9fff-ba0c4919c4c9
+		summarizeBy: none
+		sourceColumn: coverage_end
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column policy_term_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e679eaa4-45cd-4268-9c4c-83ae43b1c8ac
+		summarizeBy: none
+		sourceColumn: policy_term_count
+
+		annotation SummarizationSetBy = User
+
+	column active_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a73366e3-cac0-4c5a-ae3b-06527ee1b08f
+		summarizeBy: none
+		sourceColumn: active_days
+
+		annotation SummarizationSetBy = User
+
+	column earned_exposure
+		dataType: double
+		formatString: #,0.000000
+		lineageTag: f84fcf30-1cfc-4c02-b6da-b5fe7519386d
+		summarizeBy: none
+		sourceColumn: earned_exposure
+
+		annotation SummarizationSetBy = User
+
+	column earned_premium
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 3e0195c4-4d96-458d-8faf-c0918e6bb3e5
+		summarizeBy: none
+		sourceColumn: earned_premium
+
+		annotation SummarizationSetBy = User
+
+	column claim_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 35f1723e-2419-42d0-a2f1-e9799bdc2aa1
+		summarizeBy: none
+		sourceColumn: claim_count
+
+		annotation SummarizationSetBy = User
+
+	column incurred_indemnity
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 12a30287-5257-456f-aeb4-a4ddbea36065
+		summarizeBy: none
+		sourceColumn: incurred_indemnity
+
+		annotation SummarizationSetBy = User
+
+	column incurred_lae
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: d0138bee-76c6-4841-b2db-121248becaaf
+		summarizeBy: none
+		sourceColumn: incurred_lae
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Comparable New Business' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    Data = Source{[Schema="analytics",Item="pbi_fact_comparable_new_business"]}[Data],
+				    Typed = Table.TransformColumnTypes(
+				        Data,
+				        {
+				            {"policy_term_id", Int64.Type},
+				            {"year", Int64.Type},
+				            {"product_id", Int64.Type},
+				            {"region_id", Int64.Type},
+				            {"broker_id", Int64.Type},
+				            {"risk_segment", type text},
+				            {"coverage_start", type date},
+				            {"coverage_end", type date},
+				            {"policy_term_count", Int64.Type},
+				            {"active_days", Int64.Type},
+				            {"earned_exposure", type number},
+				            {"earned_premium", Currency.Type},
+				            {"claim_count", Int64.Type},
+				            {"incurred_indemnity", Currency.Type},
+				            {"incurred_lae", Currency.Type}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Exception
+

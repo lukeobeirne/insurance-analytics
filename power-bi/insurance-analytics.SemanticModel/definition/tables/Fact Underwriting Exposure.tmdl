@@ -1,6 +1,76 @@
 table 'Fact Underwriting Exposure'
 	lineageTag: ec248fbe-0f15-43c9-9a6b-cda04dc40d7b
 
+	measure 'Accident Earned Exposure' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[earned_exposure]))
+		formatString: #,0.0000
+		displayFolder: 01 Accident-period experience
+		lineageTag: 19ccebe1-55de-47c8-b86d-ff042514b65b
+
+	measure 'Accident Earned Premium' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[earned_premium]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Accident-period experience
+		lineageTag: 4ab1be84-c62a-40bf-b236-7bc09f212ea9
+
+	measure 'Reported Claim Count' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[claim_count]))
+		formatString: #,0
+		displayFolder: 01 Accident-period experience
+		lineageTag: 29a202f2-6ec3-49d1-a512-40f48696743a
+
+	measure 'Reported Incurred Indemnity' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[incurred_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Accident-period experience
+		lineageTag: 41d5a507-ebc4-4679-ab2e-a7ca1ff92595
+
+	measure 'Reported Incurred LAE' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[incurred_lae]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Accident-period experience
+		lineageTag: ff7e499b-f448-4a1f-8358-37512c51f749
+
+	measure 'Reported Large Loss Count' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[large_loss_count]))
+		formatString: #,0
+		displayFolder: 01 Accident-period experience
+		lineageTag: 56602e28-f04d-4962-aafb-8a211ad146d1
+
+	measure 'Reported Large Loss Indemnity' = IF(NOT (ISFILTERED('Fact Claims')), SUM('Fact Underwriting Exposure'[large_loss_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Accident-period experience
+		lineageTag: a50ef1b0-76ef-43fd-b54c-3b798f46ccf6
+
+	measure 'Reported Total Incurred' = IF(NOT (ISFILTERED('Fact Claims')), [Reported Incurred Indemnity] + [Reported Incurred LAE])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Accident-period experience
+		lineageTag: 7ddc489c-ce58-410b-94eb-11fb9dae203b
+
+	measure 'Claim Frequency per 100' = 100 * DIVIDE([Reported Claim Count], [Accident Earned Exposure])
+		formatString: #,0.00
+		displayFolder: 02 Accident-period ratios
+		lineageTag: 3ee7d997-c8d3-4d04-830e-c3ba15b087ea
+
+	measure 'Claim Severity' = DIVIDE([Reported Incurred Indemnity], [Reported Claim Count])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Accident-period ratios
+		lineageTag: 40a22f56-cf68-40d9-ba65-0041e23c8b83
+
+	measure 'Pure Premium' = DIVIDE([Reported Incurred Indemnity], [Accident Earned Exposure])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Accident-period ratios
+		lineageTag: 82a6b7c7-d28f-47b4-9eb7-3c91dac9a741
+
+	measure 'Reported Loss Ratio' = DIVIDE([Reported Total Incurred], [Accident Earned Premium])
+		formatString: 0.00%
+		displayFolder: 02 Accident-period ratios
+		lineageTag: c8cb8d4b-20ac-4f87-9178-5dca633ad862
+
+	measure 'Accident Premium per Exposure' = DIVIDE([Accident Earned Premium], [Accident Earned Exposure])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Accident-period ratios
+		lineageTag: 475415fb-c9ec-4041-a1e8-02051313e286
+
+	measure 'Large Loss Indemnity Share' = DIVIDE([Reported Large Loss Indemnity], [Reported Incurred Indemnity])
+		formatString: 0.00%
+		displayFolder: 02 Accident-period ratios
+		lineageTag: ecf42045-baad-44e7-b9f8-fa4b9668ce1e
+
 	column month_start
 		dataType: dateTime
 		isHidden
@@ -81,7 +151,7 @@ table 'Fact Underwriting Exposure'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column earned_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 163e5558-398b-46c7-9178-29901048b30d
 		summarizeBy: none
@@ -101,7 +171,7 @@ table 'Fact Underwriting Exposure'
 		annotation SummarizationSetBy = User
 
 	column incurred_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 74990293-b6b6-4e30-a8cd-7647d817f658
 		summarizeBy: none
@@ -112,7 +182,7 @@ table 'Fact Underwriting Exposure'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column incurred_lae
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 3e661bc0-a9c8-43fb-9426-a66a525822da
 		summarizeBy: none
@@ -132,7 +202,7 @@ table 'Fact Underwriting Exposure'
 		annotation SummarizationSetBy = User
 
 	column large_loss_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 62f47875-c193-48f1-9e39-b87b3fb88835
 		summarizeBy: none
@@ -147,9 +217,10 @@ table 'Fact Underwriting Exposure'
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
-				    analytics_pbi_fact_underwriting_exposure = Source{[Schema="analytics",Item="pbi_fact_underwriting_exposure"]}[Data]
+				    analytics_pbi_fact_underwriting_exposure = Source{[Schema="analytics",Item="pbi_fact_underwriting_exposure"]}[Data],
+				    Typed = Table.TransformColumnTypes(analytics_pbi_fact_underwriting_exposure, {{"earned_premium", Currency.Type}, {"incurred_indemnity", Currency.Type}, {"incurred_lae", Currency.Type}, {"large_loss_indemnity", Currency.Type}})
 				in
-				    analytics_pbi_fact_underwriting_exposure
+				    Typed
 
 	annotation PBI_ResultType = Table
 

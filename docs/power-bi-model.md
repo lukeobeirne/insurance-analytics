@@ -194,3 +194,70 @@ The reporting interface is not evidence that Power BI implementation itself has 
 - [Business definitions](business-definitions.md)
 
 The database interface contains synthetic insurance records only.
+
+## Comparable-cohort reporting sources
+
+The additional reporting sources preserve the fixed observation
+windows used in IA-002 and IA-003.
+
+| Source view | Grain | Observation basis |
+|---|---|---|
+| pbi_fact_comparable_claims | Year, product, province | H1 accidents at age 180 days |
+| pbi_fact_comparable_acquisition | Submission | January-September submissions at age 90 days |
+| pbi_fact_comparable_new_business | Policy term | Q1 inception, first 180 coverage days, claims at age 90 days |
+
+Connect all three facts directly to Dim Year, Dim Product and
+Dim Region. Acquisition and new business additionally support
+Dim Broker and Dim Risk.
+
+Comparable claims do not support broker or risk filtering.
+
+Do not connect these facts to Dim Month or aggregate their
+amounts with the overlapping full-period populations.
+
+Shared SQL cohort views provide the single source of truth for
+both the investigations and the reporting interface.
+
+Execute the comparable reporting source script after
+06_power_bi_sources.sql and before the IA-002 and IA-003
+investigation scripts. Independent reference CSVs must be
+available for validation.
+
+- [Comparable reporting sources](../sql/views/07_power_bi_cohort_sources.sql)
+- [Comparable source validation](../sql/validation/09_power_bi_cohort_checks.sql)
+
+## DAX measure conventions
+
+Model-native TMDL measures are authoritative. Measures are
+organized into business-oriented display folders within their
+corresponding facts. Monetary inputs use fixed-decimal
+Currency.Type and semantic-model decimal storage; exposure
+retains double precision. Monetary results are in CAD.
+
+Ratios use aggregate numerators and matched denominators.
+Zero denominators return BLANK. Frequencies explicitly labelled
+per 100 are multiplied by 100. Percentage-point changes are
+numeric differences multiplied by 100, not relative percentages.
+
+Previous-year measures shift the complete selected month set
+back twelve months and preserve non-time dimension filters.
+An incomplete historical comparison returns BLANK.
+
+Accounting profitability is unavailable under broker or risk
+filters. Comparable claims additionally exclude month filtering.
+Other fixed-window cohort measures and annual cancellation
+measures also exclude month filtering.
+
+Accident-period exposure measures and individual claim-detail
+measures are separate analytical populations. Do not sum their
+overlapping claim counts or financial amounts. Cause-of-loss
+filters cannot be applied to matched exposure ratios.
+
+Opening and closing in-force measures use the first and last
+selected calendar months, with zero for absent segment rows.
+Policy movement measures require contiguous calendar months.
+Annual active-term totals across years represent term-years.
+
+Report interactions must be restricted to compatible dimensions
+and facts. Measure guards are supplementary controls, not a
+replacement for report-level filter design.

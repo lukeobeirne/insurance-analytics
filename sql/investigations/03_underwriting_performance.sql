@@ -13,99 +13,7 @@ BEGIN;
 CREATE TEMP TABLE ia003_acquisition
 ON COMMIT DROP AS
 
-WITH populations AS (
-    SELECT
-        s.*,
-        'final_valuation'::text AS basis,
-        DATE '2025-12-31' AS observation_date
-
-    FROM analytics.v_submission_performance s
-
-    WHERE submission_date >= DATE '2023-01-01'
-      AND submission_date < DATE '2026-01-01'
-
-    UNION ALL
-
-    SELECT
-        s.*,
-        'age90_jan_sep'::text AS basis,
-        submission_date + 90 AS observation_date
-
-    FROM analytics.v_submission_performance s
-
-    WHERE submission_date >= DATE '2023-01-01'
-      AND submission_date < DATE '2026-01-01'
-      AND EXTRACT(MONTH FROM submission_date) <= 9
-),
-
-observed AS (
-    SELECT
-        basis,
-
-        EXTRACT(YEAR FROM submission_date)::integer AS year,
-
-        p.product_code,
-        r.province_code,
-        b.broker_code,
-        s.risk_segment,
-
-        COALESCE(
-            quote_date <= observation_date, FALSE
-        )::integer AS quoted,
-
-        COALESCE(
-            decision_date <= observation_date, FALSE
-        )::integer AS resolved,
-
-        COALESCE(
-            decision_date <= observation_date
-            AND quote_date <= observation_date,
-            FALSE
-        )::integer AS resolved_quoted,
-
-        COALESCE(
-            final_outcome = 'bound'
-            AND decision_date <= observation_date
-            AND bind_date <= observation_date,
-            FALSE
-        )::integer AS bound,
-
-        CASE
-            WHEN decision_date <= observation_date
-             AND bind_date <= observation_date
-            THEN bound_initial_premium
-        END AS initial_premium,
-
-        CASE
-            WHEN decision_date <= observation_date
-             AND bind_date <= observation_date
-            THEN bound_insured_value
-        END AS insured_value,
-
-        CASE
-            WHEN decision_date <= observation_date
-             AND bind_date <= observation_date
-            THEN bound_deductible
-        END AS deductible,
-
-        CASE
-            WHEN quote_date <= observation_date
-            THEN quote_date - submission_date
-        END AS quote_delay,
-
-        CASE
-            WHEN decision_date <= observation_date
-            THEN decision_date - submission_date
-        END AS decision_delay
-
-    FROM populations s
-
-    JOIN insurance.products p USING (product_id)
-    JOIN insurance.regions r USING (region_id)
-    JOIN insurance.brokers b USING (broker_id)
-),
-
-aggregated AS (
+WITH aggregated AS (
     SELECT
         basis,
         year,
@@ -140,7 +48,7 @@ aggregated AS (
         AVG(decision_delay)
             AS average_decision_delay
 
-    FROM observed
+    FROM analytics.v_cohort_submission_observed
 
     GROUP BY GROUPING SETS (
         (basis, year),
@@ -173,39 +81,7 @@ FROM aggregated;
 CREATE TEMP TABLE ia003_cohort_terms
 ON COMMIT DROP AS
 
-SELECT
-    t.policy_term_id,
-    t.policy_id,
-    p.product_id,
-    t.region_id,
-    t.broker_id,
-    t.risk_segment,
-
-    EXTRACT(YEAR FROM t.inception_date)::integer AS year,
-
-    t.inception_date AS coverage_start,
-
-    LEAST(
-        t.inception_date + 180,
-        t.scheduled_expiry_date,
-        COALESCE(
-            t.cancellation_date,
-            t.inception_date + 180
-        )
-    ) AS coverage_end,
-
-    t.initial_term_premium,
-    t.insured_value,
-    t.deductible
-
-FROM insurance.policy_terms t
-
-JOIN insurance.policies p USING (policy_id)
-
-WHERE t.business_type = 'new'
-  AND t.inception_date >= DATE '2023-01-01'
-  AND t.inception_date < DATE '2026-01-01'
-  AND EXTRACT(MONTH FROM t.inception_date) <= 3;
+SELECT * FROM analytics.v_cohort_new_terms;
 
 
 -- 3. Reconstruct earned premium over the observed coverage.
@@ -215,62 +91,7 @@ WHERE t.business_type = 'new'
 CREATE TEMP TABLE ia003_term_earnings
 ON COMMIT DROP AS
 
-SELECT
-    t.policy_term_id,
-
-    t.coverage_end - t.coverage_start AS active_days,
-
-    ROUND(
-        (t.coverage_end - t.coverage_start)::numeric
-        / (
-            MAKE_DATE(t.year + 1, 1, 1)
-            - MAKE_DATE(t.year, 1, 1)
-        ),
-        12
-    ) AS earned_exposure,
-
-    COALESCE(
-        SUM(
-            ROUND(
-                tx.written_premium_amount
-                * GREATEST(
-                    0,
-                    LEAST(
-                        tx.effective_to - tx.effective_from,
-                        t.coverage_end - tx.effective_from
-                    )
-                )::numeric
-                / (tx.effective_to - tx.effective_from),
-                2
-            )
-            -
-            ROUND(
-                tx.written_premium_amount
-                * GREATEST(
-                    0,
-                    LEAST(
-                        tx.effective_to - tx.effective_from,
-                        t.coverage_start - tx.effective_from
-                    )
-                )::numeric
-                / (tx.effective_to - tx.effective_from),
-                2
-            )
-        ),
-        0
-    ) AS earned_premium
-
-FROM ia003_cohort_terms t
-
-LEFT JOIN insurance.premium_transactions tx
-  ON tx.policy_term_id = t.policy_term_id
- AND tx.transaction_type <> 'cancellation'
-
-GROUP BY
-    t.policy_term_id,
-    t.coverage_start,
-    t.coverage_end,
-    t.year;
+SELECT * FROM analytics.v_cohort_new_earnings;
 
 
 -- 4. Observe each eligible claim at accident age 90 days.
@@ -279,43 +100,7 @@ GROUP BY
 CREATE TEMP TABLE ia003_claim_positions
 ON COMMIT DROP AS
 
-SELECT
-    c.claim_id,
-    c.policy_term_id,
-    c.accident_date,
-    c.accident_date + 90 AS observation_date,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type IN (
-            'indemnity_payment',
-            'indemnity_reserve_change'
-        )
-    ), 0) AS incurred_indemnity,
-
-    COALESCE(SUM(tx.amount) FILTER (
-        WHERE tx.transaction_type IN (
-            'lae_payment',
-            'lae_reserve_change'
-        )
-    ), 0) AS incurred_lae
-
-FROM ia003_cohort_terms t
-
-JOIN insurance.claims c
-  ON c.policy_term_id = t.policy_term_id
- AND c.accident_date >= t.coverage_start
- AND c.accident_date < t.coverage_end
-
-LEFT JOIN insurance.claim_transactions tx
-  ON tx.claim_id = c.claim_id
- AND tx.transaction_date <= c.accident_date + 90
-
-WHERE c.report_date <= c.accident_date + 90
-
-GROUP BY
-    c.claim_id,
-    c.policy_term_id,
-    c.accident_date;
+SELECT * FROM analytics.v_cohort_new_claims;
 
 
 -- Aggregate claims independently before joining to term earnings.
@@ -323,35 +108,7 @@ GROUP BY
 CREATE TEMP TABLE ia003_term_experience
 ON COMMIT DROP AS
 
-WITH claims AS (
-    SELECT
-        policy_term_id,
-        COUNT(*) AS claim_count,
-        SUM(incurred_indemnity) AS incurred_indemnity,
-        SUM(incurred_lae) AS incurred_lae
-
-    FROM ia003_claim_positions
-
-    GROUP BY policy_term_id
-)
-
-SELECT
-    e.policy_term_id,
-    e.active_days,
-    e.earned_exposure,
-    e.earned_premium,
-
-    COALESCE(c.claim_count, 0) AS claim_count,
-
-    COALESCE(c.incurred_indemnity, 0)
-        AS incurred_indemnity,
-
-    COALESCE(c.incurred_lae, 0)
-        AS incurred_lae
-
-FROM ia003_term_earnings e
-
-LEFT JOIN claims c USING (policy_term_id);
+SELECT * FROM analytics.v_cohort_new_experience;
 
 
 -- 5. Aggregate comparable subsequent experience.

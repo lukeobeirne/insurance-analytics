@@ -1,0 +1,290 @@
+table 'Fact Comparable Acquisition'
+	lineageTag: b6619ce1-6d7f-4422-803f-87a1fe537961
+
+	measure 'Comparable Submissions' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[submission_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: 82af83c5-c586-457b-8ba1-87f09f27025a
+
+	measure 'Comparable Quoted Submissions' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[quoted_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: 5245776b-d665-4473-b21d-f704fc3b155a
+
+	measure 'Comparable Resolved Submissions' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[resolved_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: 14c0340b-ec8b-40e4-a3bf-f9c3c84298f1
+
+	measure 'Comparable Pending Submissions' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[pending_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: 8463bbc5-bd68-43fc-a6e4-bb725f9dd6b5
+
+	measure 'Comparable Resolved Quotes' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[resolved_quoted_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: 1e4c1f9c-b736-4cb5-96e4-c603cdc2125b
+
+	measure 'Comparable Bound Submissions' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[bound_count]))
+		formatString: #,0
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: b75c4df6-efd5-4ee9-b485-a4b0694f8a92
+
+	measure 'Comparable Bound Premium' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Comparable Acquisition'[bound_initial_premium]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Jan-Sep acquisition at age 90
+		lineageTag: a977a1fb-d128-4c90-a5d5-44c3b92020b1
+
+	measure 'Comparable Quote Rate' = DIVIDE([Comparable Quoted Submissions], [Comparable Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Comparable acquisition ratios
+		lineageTag: d58474cc-fa7d-493d-8d87-90162d38316e
+
+	measure 'Comparable Quote-to-Bind Rate' = DIVIDE([Comparable Bound Submissions], [Comparable Resolved Quotes])
+		formatString: 0.00%
+		displayFolder: 02 Comparable acquisition ratios
+		lineageTag: 57ee8758-2724-49e3-b3fb-21e92a56b850
+
+	measure 'Comparable Submission-to-Bind Rate' = DIVIDE([Comparable Bound Submissions], [Comparable Resolved Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Comparable acquisition ratios
+		lineageTag: 2fc003ae-37ab-4ed9-bac0-fe0ed4007af5
+
+	measure 'Comparable Average Bound Premium' = DIVIDE([Comparable Bound Premium], [Comparable Bound Submissions])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Comparable acquisition ratios
+		lineageTag: b747fb15-46d9-4d65-95c8-f7eba85f4817
+
+	measure 'Comparable Bound Risk Share' = DIVIDE([Comparable Bound Submissions], CALCULATE([Comparable Bound Submissions], REMOVEFILTERS('Dim Risk')))
+		formatString: 0.00%
+		displayFolder: 02 Comparable acquisition ratios
+		lineageTag: e9cb330f-c520-4036-a496-cf9c68cb15a4
+
+	measure 'Comparable Average Insured Value' = IF(NOT (ISFILTERED('Dim Month')), AVERAGE('Fact Comparable Acquisition'[bound_insured_value]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Comparable underwriting characteristics
+		lineageTag: f7e75f18-e8e1-4903-9135-f4daf83b5b16
+
+	measure 'Comparable Average Deductible' = IF(NOT (ISFILTERED('Dim Month')), AVERAGE('Fact Comparable Acquisition'[bound_deductible]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Comparable underwriting characteristics
+		lineageTag: b9396f09-35de-48af-a4e2-e341fb629495
+
+	column submission_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6f0a8df-3849-4c68-aeb1-1042e9f7d89c
+		summarizeBy: none
+		sourceColumn: submission_id
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1db7540f-d840-43f1-9b1b-4b3cb0eb1ec2
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ce449b4-eff2-4174-a8db-b1a3f79a36a4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20c2bffc-4d74-45a9-8036-40e4fe62782a
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column broker_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec16d679-1fae-41a9-86da-e3f7ab802d04
+		summarizeBy: none
+		sourceColumn: broker_id
+
+		annotation SummarizationSetBy = User
+
+	column risk_segment
+		dataType: string
+		isHidden
+		lineageTag: c7994ce1-7478-4a23-a626-b83df015113c
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+		annotation SummarizationSetBy = User
+
+	column submission_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 3a3556d9-d710-4e3c-b2ae-f2c20d308897
+		summarizeBy: none
+		sourceColumn: submission_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observation_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 9c69f1df-f5a8-4be6-a810-62cd1aa44c96
+		summarizeBy: none
+		sourceColumn: observation_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column submission_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b4375666-1d1b-4454-9fbb-759349861f57
+		summarizeBy: none
+		sourceColumn: submission_count
+
+		annotation SummarizationSetBy = User
+
+	column quoted_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b2d3e54a-0a60-449d-bc8c-1e8600191d79
+		summarizeBy: none
+		sourceColumn: quoted_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f75a335-27a3-48c1-a256-cb101cd0f129
+		summarizeBy: none
+		sourceColumn: resolved_count
+
+		annotation SummarizationSetBy = User
+
+	column pending_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 6631ca98-8a82-4bcf-ba3d-e45cd75b3b0c
+		summarizeBy: none
+		sourceColumn: pending_count
+
+		annotation SummarizationSetBy = User
+
+	column resolved_quoted_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 71680ab9-c965-4a94-a745-74195c5704dc
+		summarizeBy: none
+		sourceColumn: resolved_quoted_count
+
+		annotation SummarizationSetBy = User
+
+	column bound_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d86b1d60-aa4c-475f-b20e-cef2b0cee9ea
+		summarizeBy: none
+		sourceColumn: bound_count
+
+		annotation SummarizationSetBy = User
+
+	column bound_initial_premium
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 4376b6d8-3d21-4e95-b6ca-8d006d31def7
+		summarizeBy: none
+		sourceColumn: bound_initial_premium
+
+		annotation SummarizationSetBy = User
+
+	column bound_insured_value
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: c74f397c-9098-4ea5-9275-88cbe494a072
+		summarizeBy: none
+		sourceColumn: bound_insured_value
+
+		annotation SummarizationSetBy = User
+
+	column bound_deductible
+		dataType: decimal
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: f460c5b8-c1f9-4c41-a9ce-8307ac8275ec
+		summarizeBy: none
+		sourceColumn: bound_deductible
+
+		annotation SummarizationSetBy = User
+
+	column quote_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1468aa50-1433-40fa-922c-3c1355d12f90
+		summarizeBy: none
+		sourceColumn: quote_delay_days
+
+		annotation SummarizationSetBy = User
+
+	column decision_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c2bc5c64-55ca-4ebe-8768-502ce1581612
+		summarizeBy: none
+		sourceColumn: decision_delay_days
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Comparable Acquisition' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
+				    Data = Source{[Schema="analytics",Item="pbi_fact_comparable_acquisition"]}[Data],
+				    Typed = Table.TransformColumnTypes(
+				        Data,
+				        {
+				            {"submission_id", Int64.Type},
+				            {"year", Int64.Type},
+				            {"product_id", Int64.Type},
+				            {"region_id", Int64.Type},
+				            {"broker_id", Int64.Type},
+				            {"risk_segment", type text},
+				            {"submission_date", type date},
+				            {"observation_date", type date},
+				            {"submission_count", Int64.Type},
+				            {"quoted_count", Int64.Type},
+				            {"resolved_count", Int64.Type},
+				            {"pending_count", Int64.Type},
+				            {"resolved_quoted_count", Int64.Type},
+				            {"bound_count", Int64.Type},
+				            {"bound_initial_premium", Currency.Type},
+				            {"bound_insured_value", Currency.Type},
+				            {"bound_deductible", Currency.Type},
+				            {"quote_delay_days", Int64.Type},
+				            {"decision_delay_days", Int64.Type}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Exception
+

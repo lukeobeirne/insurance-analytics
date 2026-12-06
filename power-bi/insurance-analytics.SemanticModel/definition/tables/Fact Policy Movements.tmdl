@@ -1,6 +1,57 @@
 table 'Fact Policy Movements'
 	lineageTag: e3568342-e76b-4e3f-a4f7-bd3052929230
 
+	measure 'Contiguous Month Selection' = VAR FirstMonth = MIN('Dim Month'[month_start]) VAR LastMonth = MAX('Dim Month'[month_start]) RETURN IF(NOT ISBLANK(FirstMonth), COUNTROWS(VALUES('Dim Month'[month_start])) = DATEDIFF(FirstMonth, LastMonth, MONTH) + 1, FALSE())
+		formatString: #,0
+		isHidden
+		displayFolder: 00 Internal
+		lineageTag: 0cba693b-2514-4ddd-9b99-3c837e20b14a
+
+	measure 'Opening In Force' = VAR BoundaryMonth = MIN('Dim Month'[month_start]) RETURN IF([Contiguous Month Selection], COALESCE(CALCULATE(SUM('Fact Policy Movements'[opening_in_force]), KEEPFILTERS('Dim Month'[month_start] = BoundaryMonth)), 0))
+		formatString: #,0
+		displayFolder: 01 In-force portfolio
+		lineageTag: 938163e6-981d-45fb-946b-365e1e1206f3
+
+	measure 'Closing In Force' = VAR BoundaryMonth = MAX('Dim Month'[month_start]) RETURN IF([Contiguous Month Selection], COALESCE(CALCULATE(SUM('Fact Policy Movements'[closing_in_force]), KEEPFILTERS('Dim Month'[month_start] = BoundaryMonth)), 0))
+		formatString: #,0
+		displayFolder: 01 In-force portfolio
+		lineageTag: 9cfd3e2b-500e-481c-b35a-9eddc0085927
+
+	measure 'New Business Terms' = IF(NOT (NOT [Contiguous Month Selection]), SUM('Fact Policy Movements'[new_business_terms]))
+		formatString: #,0
+		displayFolder: 02 Policy movements
+		lineageTag: 5ec159ed-f1c7-4230-a404-8144256f36a7
+
+	measure 'Renewal Terms' = IF(NOT (NOT [Contiguous Month Selection]), SUM('Fact Policy Movements'[renewal_terms]))
+		formatString: #,0
+		displayFolder: 02 Policy movements
+		lineageTag: d694b809-70df-4040-991b-e8c01a64e489
+
+	measure 'Cancelled Terms' = IF(NOT (NOT [Contiguous Month Selection]), SUM('Fact Policy Movements'[cancelled_terms]))
+		formatString: #,0
+		displayFolder: 02 Policy movements
+		lineageTag: 0c06743c-f95a-4145-9502-2ac56560ba74
+
+	measure 'Expired Terms' = IF(NOT (NOT [Contiguous Month Selection]), SUM('Fact Policy Movements'[expired_terms]))
+		formatString: #,0
+		displayFolder: 02 Policy movements
+		lineageTag: 724f1cb2-0ddc-415e-a8a6-e3304b4f6ffc
+
+	measure 'Net Policy Growth' = IF([Contiguous Month Selection], [Closing In Force] - [Opening In Force])
+		formatString: #,0
+		displayFolder: 01 In-force portfolio
+		lineageTag: 8cf01d4c-75bb-4a2f-b73f-82290875eaf8
+
+	measure 'In Force Growth Rate' = DIVIDE([Net Policy Growth], [Opening In Force])
+		formatString: 0.00%
+		displayFolder: 01 In-force portfolio
+		lineageTag: 39ad0449-aaa4-42e6-884b-bd4b85fa51e1
+
+	measure 'Policy Movement Balance' = IF([Contiguous Month Selection], [Opening In Force] + [New Business Terms] + [Renewal Terms] - [Cancelled Terms] - [Expired Terms] - [Closing In Force])
+		formatString: #,0
+		displayFolder: 02 Policy movements
+		lineageTag: bef8aa53-a9c7-461b-b25d-2298e6e55b6f
+
 	column month_start
 		dataType: dateTime
 		isHidden

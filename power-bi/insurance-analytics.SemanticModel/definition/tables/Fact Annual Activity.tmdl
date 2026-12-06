@@ -1,6 +1,26 @@
 table 'Fact Annual Activity'
 	lineageTag: 64e15035-de9d-423e-94d9-6064ab3c8043
 
+	measure 'Active Term Years' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Annual Activity'[active_terms]))
+		formatString: #,0
+		displayFolder: 01 Annual cancellation activity
+		lineageTag: 3d390f6b-c0e2-4263-bdcf-faa060156555
+
+	measure 'Cancelled Active Terms' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Annual Activity'[cancelled_active_terms]))
+		formatString: #,0
+		displayFolder: 01 Annual cancellation activity
+		lineageTag: 8ce8e439-a57b-4e84-8bdd-54250af45698
+
+	measure 'Opening Boundary Cancellations' = IF(NOT (ISFILTERED('Dim Month')), SUM('Fact Annual Activity'[opening_boundary_cancellations]))
+		formatString: #,0
+		displayFolder: 01 Annual cancellation activity
+		lineageTag: b38a4ff7-d2b5-4cd8-98f1-1a56c5c6042b
+
+	measure 'Annual Cancellation Rate' = DIVIDE([Cancelled Active Terms], [Active Term Years])
+		formatString: 0.00%
+		displayFolder: 01 Annual cancellation activity
+		lineageTag: 3fd5ba3f-cda5-4372-a502-1aef634ed5e5
+
 	column year
 		dataType: int64
 		isHidden

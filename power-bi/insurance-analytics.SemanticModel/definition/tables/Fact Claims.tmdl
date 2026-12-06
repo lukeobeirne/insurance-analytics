@@ -1,6 +1,76 @@
 table 'Fact Claims'
 	lineageTag: fa500dfb-1928-4ce9-8946-a39ef585c586
 
+	measure 'Detailed Claim Count' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), COUNTROWS('Fact Claims'))
+		formatString: #,0
+		displayFolder: 01 Claim detail
+		lineageTag: fe626fff-3617-4141-9ed6-2cd9f465755e
+
+	measure 'Closed Claim Count' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), COALESCE(CALCULATE(COUNTROWS('Fact Claims'), KEEPFILTERS(NOT ISBLANK('Fact Claims'[closure_date]))), 0))
+		formatString: #,0
+		displayFolder: 01 Claim detail
+		lineageTag: 16553ad7-8445-4c57-9d5c-5dcb42b52d18
+
+	measure 'Open Claim Count' = IF(NOT ISBLANK([Detailed Claim Count]), [Detailed Claim Count] - [Closed Claim Count])
+		formatString: #,0
+		displayFolder: 01 Claim detail
+		lineageTag: 51f162ae-8bf0-4ae5-a41c-56755ade5914
+
+	measure 'Claim Closure Rate' = DIVIDE([Closed Claim Count], [Detailed Claim Count])
+		formatString: 0.00%
+		displayFolder: 01 Claim detail
+		lineageTag: 0dd6555f-32ed-418f-bd1c-bb35465d8867
+
+	measure 'Detailed Incurred Indemnity' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[incurred_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 9b9ab8f1-1334-4e7a-bb49-3b93089a0947
+
+	measure 'Detailed Incurred LAE' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[incurred_lae]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 686404e1-1d5f-41f0-b8ca-b9d781b90824
+
+	measure 'Paid Indemnity' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[paid_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 1339fe09-83df-47f4-8d3c-0a50464806bb
+
+	measure 'Indemnity Case Reserve' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[indemnity_case_reserve]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 778ae974-441a-4c23-ae59-1129bc8d8a46
+
+	measure 'Paid LAE' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[paid_lae]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 61843ecb-ae4c-49b7-a666-d0c413569d89
+
+	measure 'LAE Case Reserve' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), SUM('Fact Claims'[lae_case_reserve]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: e6750d5a-b93c-4aba-b9c7-68e8204abd79
+
+	measure 'Total Case Reserve' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), [Indemnity Case Reserve] + [LAE Case Reserve])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: 4ea68bf6-6d1b-4211-a00d-b6cdadf26e4d
+
+	measure 'Detailed Claim Severity' = DIVIDE([Detailed Incurred Indemnity], [Detailed Claim Count])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claim financial position
+		lineageTag: ea7625a2-b465-4ca0-9aa4-3fc0859ec80f
+
+	measure 'Average Reporting Delay Days' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), AVERAGE('Fact Claims'[reporting_delay_days]))
+		formatString: #,0.00
+		displayFolder: 03 Claims operations
+		lineageTag: 4a7027ce-3c17-4e69-9068-b097811670f3
+
+	measure 'Average Closed Settlement Days' = IF(NOT (ISFILTERED('Fact Underwriting Exposure')), AVERAGE('Fact Claims'[settlement_days]))
+		formatString: #,0.00
+		displayFolder: 03 Claims operations
+		lineageTag: cbdcf47b-cd21-4e2d-a68e-ec71428d09dc
+
 	column claim_id
 		dataType: int64
 		formatString: 0
@@ -112,7 +182,7 @@ table 'Fact Claims'
 		annotation UnderlyingDateTimeDataType = Date
 
 	column paid_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: a7a513da-c5c1-4177-a5fd-837cd9eadfc0
 		summarizeBy: none
@@ -123,7 +193,7 @@ table 'Fact Claims'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column indemnity_case_reserve
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: a7063898-4054-4008-b3c4-3e32f46a50bf
 		summarizeBy: none
@@ -134,7 +204,7 @@ table 'Fact Claims'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column paid_lae
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 06077002-ead8-485d-92ce-d264fcc2cb72
 		summarizeBy: none
@@ -145,7 +215,7 @@ table 'Fact Claims'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column lae_case_reserve
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: e1c95811-c7bc-4178-8d0a-160370a60b54
 		summarizeBy: none
@@ -156,7 +226,7 @@ table 'Fact Claims'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column incurred_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 48239e1e-22e9-4f18-98ca-3863640e1b04
 		summarizeBy: none
@@ -167,7 +237,7 @@ table 'Fact Claims'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column incurred_lae
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: b89e02e8-66a6-4368-9285-f9e7ce9d81c0
 		summarizeBy: none
@@ -221,9 +291,10 @@ table 'Fact Claims'
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
-				    analytics_pbi_fact_claims = Source{[Schema="analytics",Item="pbi_fact_claims"]}[Data]
+				    analytics_pbi_fact_claims = Source{[Schema="analytics",Item="pbi_fact_claims"]}[Data],
+				    Typed = Table.TransformColumnTypes(analytics_pbi_fact_claims, {{"paid_indemnity", Currency.Type}, {"indemnity_case_reserve", Currency.Type}, {"paid_lae", Currency.Type}, {"lae_case_reserve", Currency.Type}, {"incurred_indemnity", Currency.Type}, {"incurred_lae", Currency.Type}})
 				in
-				    analytics_pbi_fact_claims
+				    Typed
 
 	annotation PBI_ResultType = Table
 

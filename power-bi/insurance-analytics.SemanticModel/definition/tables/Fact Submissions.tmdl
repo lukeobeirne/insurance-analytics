@@ -1,6 +1,121 @@
 table 'Fact Submissions'
 	lineageTag: 27569116-bbdb-45b1-a763-5d0e20a6ff36
 
+	measure Submissions = SUM('Fact Submissions'[submission_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 0488cac5-5805-4cd7-8ad0-1e9e5e66b11b
+
+	measure 'Quoted Submissions' = SUM('Fact Submissions'[quoted_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 3f827187-895d-418f-87ed-0ff25a013fb2
+
+	measure 'Resolved Submissions' = SUM('Fact Submissions'[resolved_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: e0f50ba8-97fd-4989-84f2-1cac59391997
+
+	measure 'Pending Submissions' = SUM('Fact Submissions'[pending_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 888622c4-fd69-4b95-bac6-db15f4cfd5b6
+
+	measure 'Resolved Quoted Submissions' = SUM('Fact Submissions'[resolved_quoted_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 60224a8b-1239-443d-af0c-5b57123034ed
+
+	measure 'Bound Submissions' = SUM('Fact Submissions'[bound_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 0e409bc1-9465-4ecd-a2f8-3d063b694fe5
+
+	measure 'Declined Submissions' = SUM('Fact Submissions'[declined_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: f57cbe89-f3bd-42c7-8755-10a09bdcea0c
+
+	measure 'Withdrawn Submissions' = SUM('Fact Submissions'[withdrawn_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 1cdb0b5d-e11b-4b16-838f-08071f4edb9f
+
+	measure 'Expired Submissions' = SUM('Fact Submissions'[expired_count])
+		formatString: #,0
+		displayFolder: 01 Acquisition funnel
+		lineageTag: 5c2b1992-a4dc-4758-9c46-94ccda130c1c
+
+	measure 'Quote Rate' = DIVIDE([Quoted Submissions], [Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Conversion
+		lineageTag: 780fece9-94c8-4303-9eef-e9bcef5dda99
+
+	measure 'Quote-to-Bind Rate' = DIVIDE([Bound Submissions], [Resolved Quoted Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Conversion
+		lineageTag: 3a4cb757-d179-4587-8d6c-7051bbb2883e
+
+	measure 'Submission-to-Bind Rate' = DIVIDE([Bound Submissions], [Resolved Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Conversion
+		lineageTag: bb1ff5cd-09f9-43e7-b615-1b58816f3f00
+
+	measure 'Submission Pending Rate' = DIVIDE([Pending Submissions], [Submissions])
+		formatString: 0.00%
+		displayFolder: 02 Conversion
+		lineageTag: a1e64f9d-f7ea-4cd4-b762-26538634a8fb
+
+	measure 'Bound Initial Premium' = SUM('Fact Submissions'[bound_initial_premium])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Acquisition premium
+		lineageTag: f24b0886-79ca-4834-ba64-4e7c63cd0963
+
+	measure 'Average Bound Initial Premium' = DIVIDE([Bound Initial Premium], [Bound Submissions])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Acquisition premium
+		lineageTag: ed5990e0-3f96-46aa-99dc-d3623072ff78
+
+	measure 'Average Bound Insured Value' = AVERAGE('Fact Submissions'[bound_insured_value])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: a2af1d89-8947-4bba-af57-d5766a316924
+
+	measure 'Average Bound Deductible' = AVERAGE('Fact Submissions'[bound_deductible])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: b0c0ec89-4e0e-4912-8a73-b611dfe466df
+
+	measure 'Average Quote Delay Days' = AVERAGE('Fact Submissions'[quote_delay_days])
+		formatString: #,0.00
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: eac25260-1be7-4135-a199-13a930cb0af1
+
+	measure 'Average Decision Delay Days' = AVERAGE('Fact Submissions'[decision_delay_days])
+		formatString: #,0.00
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: ec4ba4a5-6b0a-46bd-a408-1f8855102093
+
+	measure 'Average Bind-to-Inception Days' = AVERAGE('Fact Submissions'[bind_to_inception_days])
+		formatString: #,0.00
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: 5077e8b8-e2e4-4501-8464-efb63470e6bb
+
+	measure 'Bound Risk Share' = DIVIDE([Bound Submissions], CALCULATE([Bound Submissions], REMOVEFILTERS('Dim Risk')))
+		formatString: 0.00%
+		displayFolder: 04 Underwriting characteristics
+		lineageTag: 5488a088-f734-46b7-a86f-3f302216b05b
+
+	measure 'Submission-to-Bind Rate PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Submission-to-Bind Rate], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: 0.00%
+		displayFolder: 05 Year-over-year
+		lineageTag: 38fc8da6-5eef-4f5a-a2ec-68d6f9dd6459
+
+	measure 'Submission-to-Bind Rate YoY (pp)' = IF(NOT ISBLANK([Submission-to-Bind Rate]) && NOT ISBLANK([Submission-to-Bind Rate PY]), 100 * ([Submission-to-Bind Rate] - [Submission-to-Bind Rate PY]))
+		formatString: #,0.00
+		displayFolder: 05 Year-over-year
+		lineageTag: b45a3bb4-f288-4e90-ae2e-198e02a28684
+
 	column submission_id
 		dataType: int64
 		formatString: 0
@@ -114,7 +229,7 @@ table 'Fact Submissions'
 		annotation SummarizationSetBy = User
 
 	column quoted_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 059c7247-2031-47b8-b3d6-9889703ed27b
 		summarizeBy: none
@@ -146,7 +261,7 @@ table 'Fact Submissions'
 		annotation UnderlyingDateTimeDataType = Date
 
 	column bound_initial_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: e0592479-8738-4ea0-906c-5ceb2d023499
 		summarizeBy: none
@@ -157,7 +272,7 @@ table 'Fact Submissions'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column bound_insured_value
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: ed686363-d8b0-4bf2-8ad2-c604e2f00a9b
 		summarizeBy: none
@@ -168,7 +283,7 @@ table 'Fact Submissions'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column bound_deductible
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 518eef39-b2b4-4fdc-91bd-1d60dbce8e0b
 		summarizeBy: none
@@ -291,9 +406,10 @@ table 'Fact Submissions'
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
-				    analytics_pbi_fact_submissions = Source{[Schema="analytics",Item="pbi_fact_submissions"]}[Data]
+				    analytics_pbi_fact_submissions = Source{[Schema="analytics",Item="pbi_fact_submissions"]}[Data],
+				    Typed = Table.TransformColumnTypes(analytics_pbi_fact_submissions, {{"quoted_premium", Currency.Type}, {"bound_initial_premium", Currency.Type}, {"bound_insured_value", Currency.Type}, {"bound_deductible", Currency.Type}})
 				in
-				    analytics_pbi_fact_submissions
+				    Typed
 
 	annotation PBI_ResultType = Table
 

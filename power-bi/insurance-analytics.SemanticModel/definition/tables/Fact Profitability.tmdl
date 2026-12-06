@@ -1,6 +1,156 @@
 table 'Fact Profitability'
 	lineageTag: 9b01b45d-a78f-49ae-94b6-1f38c8aacfff
 
+	measure 'Written Premium' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[written_premium]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Premium and exposure
+		lineageTag: 180e8cba-b579-4938-a4fa-ce0a13232160
+
+	measure 'Earned Premium' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[earned_premium]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Premium and exposure
+		lineageTag: 93a31b0a-2228-4a3d-93cf-bb53d00eee17
+
+	measure 'Accounting Earned Exposure' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[earned_exposure]))
+		formatString: #,0.0000
+		displayFolder: 01 Premium and exposure
+		lineageTag: 670ea1a7-d74b-4e9b-8b34-785db90f5beb
+
+	measure 'Accounting Incurred Indemnity' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[incurred_indemnity]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: 7442d15f-655c-430a-b739-9e06d38761cf
+
+	measure 'Accounting Incurred LAE' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[incurred_lae]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: 30e695cd-55a4-4db4-b03d-c67380122e71
+
+	measure 'Accounting Total Incurred' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[total_incurred]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: 1d92beba-72de-4ee7-adf9-3f51a7603b52
+
+	measure 'Commission Expense' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[commission_expense]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: 4ae500ff-7eec-4790-90aa-c570ec9b6d81
+
+	measure 'Underwriting Expense' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[underwriting_expense]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: cb9358a8-5226-49b7-94fa-81c04147830f
+
+	measure 'Administration Expense' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[administration_expense]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: dd2779a0-e1d1-487b-810f-019419e27f3c
+
+	measure 'Total Underwriting Expenses' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[total_underwriting_expenses]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 02 Claims and expenses
+		lineageTag: 2edd65ad-4d57-4097-9b8b-62aa4859936c
+
+	measure 'Underwriting Result' = IF(NOT (ISFILTERED('Dim Broker') || ISFILTERED('Dim Risk')), SUM('Fact Profitability'[underwriting_result]))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Profitability
+		lineageTag: 4799312e-7b91-491b-9c8a-81fdf1d30df7
+
+	measure 'Accounting Loss Ratio' = DIVIDE([Accounting Total Incurred], [Earned Premium])
+		formatString: 0.00%
+		displayFolder: 03 Profitability
+		lineageTag: 82b552c0-7ef8-4bdb-8626-aab86fdffe9c
+
+	measure 'Expense Ratio' = DIVIDE([Total Underwriting Expenses], [Earned Premium])
+		formatString: 0.00%
+		displayFolder: 03 Profitability
+		lineageTag: 38f006da-a58e-442d-93a3-d5e57fe53f91
+
+	measure 'Underwriting Margin' = DIVIDE([Underwriting Result], [Earned Premium])
+		formatString: 0.00%
+		displayFolder: 03 Profitability
+		lineageTag: 003f5da3-ca98-4a88-b372-c1719ccaea07
+
+	measure 'Combined Ratio' = DIVIDE([Accounting Total Incurred] + [Total Underwriting Expenses], [Earned Premium])
+		formatString: 0.00%
+		displayFolder: 03 Profitability
+		lineageTag: 0d1d4667-f495-4bb3-be6b-51c934722d45
+
+	measure 'Earned Premium per Exposure' = DIVIDE([Earned Premium], [Accounting Earned Exposure])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 01 Premium and exposure
+		lineageTag: b3945592-4979-4a6e-bb0d-ffe3172fc933
+
+	measure 'Written Premium PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Written Premium], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: 760e6b22-5c74-4fe0-bd34-4529e6389ff1
+
+	measure 'Written Premium YoY %' = IF(NOT ISBLANK([Written Premium]) && NOT ISBLANK([Written Premium PY]), DIVIDE([Written Premium] - [Written Premium PY], [Written Premium PY]))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: b97f6085-09a9-4ece-bb82-17584fdd8f14
+
+	measure 'Earned Premium PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Earned Premium], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: 5e79b1fd-a433-4911-91df-0ae1875ffbcf
+
+	measure 'Earned Premium YoY %' = IF(NOT ISBLANK([Earned Premium]) && NOT ISBLANK([Earned Premium PY]), DIVIDE([Earned Premium] - [Earned Premium PY], [Earned Premium PY]))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: cc27e4ca-577d-484d-b1db-18da9ecfc577
+
+	measure 'Accounting Total Incurred PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Accounting Total Incurred], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: d5ff84fb-f0cc-4219-93f5-18b92ef97414
+
+	measure 'Accounting Total Incurred YoY %' = IF(NOT ISBLANK([Accounting Total Incurred]) && NOT ISBLANK([Accounting Total Incurred PY]), DIVIDE([Accounting Total Incurred] - [Accounting Total Incurred PY], [Accounting Total Incurred PY]))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: bb33caea-4b21-4b5a-b5a8-076b9306ebf0
+
+	measure 'Underwriting Result PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Underwriting Result], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: 7b4d10d9-2fad-42d4-bd43-6f314cc6fa4a
+
+	measure 'Underwriting Result YoY Change' = IF(NOT ISBLANK([Underwriting Result]) && NOT ISBLANK([Underwriting Result PY]), [Underwriting Result] - [Underwriting Result PY])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: af9737cb-f31a-4f7d-b995-dbd4ad5fd790
+
+	measure 'Combined Ratio PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Combined Ratio], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: 630b3657-afb3-452c-9967-b04ee66ed261
+
+	measure 'Combined Ratio YoY (pp)' = IF(NOT ISBLANK([Combined Ratio]) && NOT ISBLANK([Combined Ratio PY]), 100 * ([Combined Ratio] - [Combined Ratio PY]))
+		formatString: #,0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: ff162486-9c45-48bf-acd8-46150a304fb5
+
+	measure 'Accounting Loss Ratio PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Accounting Loss Ratio], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: 5bbf8fa0-f579-4cc1-9ea4-25b21c930718
+
+	measure 'Accounting Loss Ratio YoY (pp)' = IF(NOT ISBLANK([Accounting Loss Ratio]) && NOT ISBLANK([Accounting Loss Ratio PY]), 100 * ([Accounting Loss Ratio] - [Accounting Loss Ratio PY]))
+		formatString: #,0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: 52fc25f7-ce17-44bf-b610-601f950c570c
+
+	measure 'Expense Ratio PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Expense Ratio], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: df937cf7-c55c-43f7-bc2d-b54685c9858f
+
+	measure 'Expense Ratio YoY (pp)' = IF(NOT ISBLANK([Expense Ratio]) && NOT ISBLANK([Expense Ratio PY]), 100 * ([Expense Ratio] - [Expense Ratio PY]))
+		formatString: #,0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: 9397bb95-6400-4213-84ad-99dfb63d037b
+
 	column month_start
 		dataType: dateTime
 		isHidden
@@ -34,7 +184,7 @@ table 'Fact Profitability'
 		annotation SummarizationSetBy = User
 
 	column written_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: ead53a27-3aca-43ac-8a16-0d2919f860b6
 		summarizeBy: none
@@ -45,7 +195,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column earned_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 7679ed76-8daa-4631-a77e-4d393f973d1e
 		summarizeBy: none
@@ -76,7 +226,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column paid_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 642010f0-4de6-43c5-8c0a-7aecabc8f2d2
 		summarizeBy: none
@@ -87,7 +237,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column indemnity_reserve_movement
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 16cb08a8-e42c-4ed2-83bb-dd0deab98632
 		summarizeBy: none
@@ -98,7 +248,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column paid_lae
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 09a85330-fa16-4c86-9631-31f94a440c6f
 		summarizeBy: none
@@ -109,7 +259,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column lae_reserve_movement
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 3175f73b-b2ff-4cb1-9c8d-79794b4bde60
 		summarizeBy: none
@@ -120,7 +270,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column incurred_indemnity
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 81da80ce-962d-4cc9-b9aa-c03e4f871e58
 		summarizeBy: none
@@ -131,7 +281,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column incurred_lae
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 7dd74864-3e7a-4c12-923b-2988567328ad
 		summarizeBy: none
@@ -142,7 +292,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column total_incurred
-		dataType: double
+		dataType: decimal
 		lineageTag: 23e0194f-548a-457e-888c-caa7661745b5
 		summarizeBy: none
 		sourceColumn: total_incurred
@@ -152,7 +302,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column commission_expense
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: cf991aee-7448-472f-a78b-7a4a53192658
 		summarizeBy: none
@@ -163,7 +313,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column underwriting_expense
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: d452c187-24cd-4019-8970-372a234f5f06
 		summarizeBy: none
@@ -174,7 +324,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column administration_expense
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 671abe2c-704c-4d94-8a58-6ac76352dc72
 		summarizeBy: none
@@ -185,7 +335,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column total_underwriting_expenses
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 33038f5d-1f4b-4479-92d7-b2f376487b1b
 		summarizeBy: none
@@ -196,7 +346,7 @@ table 'Fact Profitability'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column underwriting_result
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 31fb4a77-e304-4e1b-94e4-c5c1be9432aa
 		summarizeBy: none
@@ -211,9 +361,10 @@ table 'Fact Profitability'
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
-				    analytics_pbi_fact_profitability = Source{[Schema="analytics",Item="pbi_fact_profitability"]}[Data]
+				    analytics_pbi_fact_profitability = Source{[Schema="analytics",Item="pbi_fact_profitability"]}[Data],
+				    Typed = Table.TransformColumnTypes(analytics_pbi_fact_profitability, {{"written_premium", Currency.Type}, {"earned_premium", Currency.Type}, {"paid_indemnity", Currency.Type}, {"indemnity_reserve_movement", Currency.Type}, {"paid_lae", Currency.Type}, {"lae_reserve_movement", Currency.Type}, {"incurred_indemnity", Currency.Type}, {"incurred_lae", Currency.Type}, {"total_incurred", Currency.Type}, {"commission_expense", Currency.Type}, {"underwriting_expense", Currency.Type}, {"administration_expense", Currency.Type}, {"total_underwriting_expenses", Currency.Type}, {"underwriting_result", Currency.Type}})
 				in
-				    analytics_pbi_fact_profitability
+				    Typed
 
 	annotation PBI_ResultType = Table
 

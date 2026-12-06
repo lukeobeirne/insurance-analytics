@@ -176,6 +176,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2027.8389507608335,
+            "y": 533.20372722938055
+          },
+          "nodeIndex": "Fact Comparable Acquisition",
+          "nodeLineageTag": "b6619ce1-6d7f-4422-803f-87a1fe537961",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2311.8389507608335,
+            "y": 533.20372722938055
+          },
+          "nodeIndex": "Fact Comparable Claims",
+          "nodeLineageTag": "000054d7-e6b4-4df4-88ed-5d5c7e241ade",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2595.8389507608335,
+            "y": 533.20372722938055
+          },
+          "nodeIndex": "Fact Comparable New Business",
+          "nodeLineageTag": "615a13e1-a373-48a5-890a-f3c16b8c9e40",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

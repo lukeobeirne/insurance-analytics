@@ -1,6 +1,106 @@
 table 'Fact Renewals'
 	lineageTag: 9d759327-9c83-464f-8362-c6d30593f030
 
+	measure 'Eligible Renewals' = SUM('Fact Renewals'[eligible_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 6e1cac5c-e179-4a37-b805-ede908b2470d
+
+	measure 'Resolved Renewals' = SUM('Fact Renewals'[resolved_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 4115b904-0e3d-4446-8ebd-95e96cca72e3
+
+	measure 'Pending Renewals' = SUM('Fact Renewals'[pending_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 3d753b85-18aa-4425-bbf2-835c67fac029
+
+	measure 'Renewed Policies' = SUM('Fact Renewals'[renewed_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: c03f16e2-11c1-4c0a-9a0c-c52337d043cf
+
+	measure 'Customer Nonrenewals' = SUM('Fact Renewals'[customer_nonrenewal_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 696e8a01-74c5-4b1b-8b38-b6dffa21cba4
+
+	measure 'Insurer Nonrenewals' = SUM('Fact Renewals'[insurer_nonrenewal_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 868b94f0-d2b2-4ad9-8645-650e35d7481c
+
+	measure 'Offered Renewals' = SUM('Fact Renewals'[offered_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: d176c155-c622-4f59-859b-c86d798d43bb
+
+	measure 'Resolved Offered Renewals' = SUM('Fact Renewals'[resolved_offered_count])
+		formatString: #,0
+		displayFolder: 01 Renewal outcomes
+		lineageTag: 7e822744-90ac-4150-95df-899b2eb3db86
+
+	measure 'Policy Retention Rate' = DIVIDE([Renewed Policies], [Resolved Renewals])
+		formatString: 0.00%
+		displayFolder: 02 Retention rates
+		lineageTag: bd75c084-9f46-43d1-bf22-555064400a43
+
+	measure 'Customer Nonrenewal Rate' = DIVIDE([Customer Nonrenewals], [Resolved Renewals])
+		formatString: 0.00%
+		displayFolder: 02 Retention rates
+		lineageTag: a9f24537-cf64-4a34-b2cf-d83824b7dbdf
+
+	measure 'Insurer Nonrenewal Rate' = DIVIDE([Insurer Nonrenewals], [Resolved Renewals])
+		formatString: 0.00%
+		displayFolder: 02 Retention rates
+		lineageTag: c83f021b-2991-4b12-b2c0-a1542803c31e
+
+	measure 'Renewal Offer Acceptance Rate' = DIVIDE([Renewed Policies], [Resolved Offered Renewals])
+		formatString: 0.00%
+		displayFolder: 02 Retention rates
+		lineageTag: 95c6b0cc-6625-42a7-8973-ccb66ba4f89b
+
+	measure 'Offered Premium Change Amount' = SUM('Fact Renewals'[offer_premium_change])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Matched premium changes
+		lineageTag: 0485dad8-d505-4143-b292-1f40b4e8d616
+
+	measure 'Accepted Premium Change Amount' = SUM('Fact Renewals'[accepted_premium_change])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Matched premium changes
+		lineageTag: 2310daa7-60e5-4038-8bf8-ed16faab19fe
+
+	measure 'Prior Offered Premium' = SUM('Fact Renewals'[prior_offered_premium])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Matched premium changes
+		lineageTag: e08d71fa-719f-4a01-ba38-cfe39eb04197
+
+	measure 'Prior Accepted Premium' = SUM('Fact Renewals'[prior_accepted_premium])
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: 03 Matched premium changes
+		lineageTag: 97e3673f-14eb-4efa-8864-cb03ee807620
+
+	measure 'Weighted Offered Premium Change' = DIVIDE([Offered Premium Change Amount], [Prior Offered Premium])
+		formatString: 0.00%
+		displayFolder: 03 Matched premium changes
+		lineageTag: 53104e40-23ac-4639-abdb-66dbe9175ebb
+
+	measure 'Weighted Accepted Premium Change' = DIVIDE([Accepted Premium Change Amount], [Prior Accepted Premium])
+		formatString: 0.00%
+		displayFolder: 03 Matched premium changes
+		lineageTag: e139a004-0f4d-4d45-8dd6-e108055d94dd
+
+	measure 'Policy Retention Rate PY' = VAR PriorMonths = SELECTCOLUMNS(VALUES('Dim Month'[month_start]), "PriorMonth", EDATE('Dim Month'[month_start], -12)) VAR AvailableMonths = CALCULATE(COUNTROWS('Dim Month'), REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])) RETURN IF(COUNTROWS(PriorMonths) > 0 && AvailableMonths = COUNTROWS(PriorMonths), CALCULATE([Policy Retention Rate], REMOVEFILTERS('Dim Year'), REMOVEFILTERS('Dim Month'), TREATAS(PriorMonths, 'Dim Month'[month_start])))
+		formatString: 0.00%
+		displayFolder: 04 Year-over-year
+		lineageTag: 593af4e0-e5be-4617-a014-b7da74dfbb5e
+
+	measure 'Policy Retention Rate YoY (pp)' = IF(NOT ISBLANK([Policy Retention Rate]) && NOT ISBLANK([Policy Retention Rate PY]), 100 * ([Policy Retention Rate] - [Policy Retention Rate PY]))
+		formatString: #,0.00
+		displayFolder: 04 Year-over-year
+		lineageTag: adb82764-f69d-4bd4-ba6e-7a4c1ffee963
+
 	column renewal_id
 		dataType: int64
 		formatString: 0
@@ -112,7 +212,7 @@ table 'Fact Renewals'
 		annotation UnderlyingDateTimeDataType = Date
 
 	column prior_initial_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 0316292d-38af-4e7b-8458-8baede846c29
 		summarizeBy: none
@@ -123,7 +223,7 @@ table 'Fact Renewals'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column renewal_offer_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 98605f1a-1805-4d8d-8ca6-c0a3a79bef80
 		summarizeBy: none
@@ -144,7 +244,7 @@ table 'Fact Renewals'
 		annotation SummarizationSetBy = User
 
 	column renewed_initial_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 88036df6-98af-4d14-a4d0-be20c56e1f3c
 		summarizeBy: none
@@ -227,7 +327,7 @@ table 'Fact Renewals'
 		annotation SummarizationSetBy = User
 
 	column offer_premium_change
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 2f2631d5-da96-4296-8aba-073784558254
 		summarizeBy: none
@@ -238,7 +338,7 @@ table 'Fact Renewals'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column accepted_premium_change
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: e2575d84-d731-4694-bad1-2133bb31f998
 		summarizeBy: none
@@ -249,7 +349,7 @@ table 'Fact Renewals'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column prior_offered_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 94637029-f8e9-4a16-af37-fe2b1036f219
 		summarizeBy: none
@@ -260,7 +360,7 @@ table 'Fact Renewals'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column prior_accepted_premium
-		dataType: double
+		dataType: decimal
 		formatString: #,0.00;(#,0.00);0.00
 		lineageTag: 54dba2b8-d302-4374-8a06-b8bdc73395b2
 		summarizeBy: none
@@ -304,9 +404,10 @@ table 'Fact Renewals'
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "insurance_analytics"),
-				    analytics_pbi_fact_renewals = Source{[Schema="analytics",Item="pbi_fact_renewals"]}[Data]
+				    analytics_pbi_fact_renewals = Source{[Schema="analytics",Item="pbi_fact_renewals"]}[Data],
+				    Typed = Table.TransformColumnTypes(analytics_pbi_fact_renewals, {{"prior_initial_premium", Currency.Type}, {"renewal_offer_premium", Currency.Type}, {"renewed_initial_premium", Currency.Type}, {"offer_premium_change", Currency.Type}, {"accepted_premium_change", Currency.Type}, {"prior_offered_premium", Currency.Type}, {"prior_accepted_premium", Currency.Type}})
 				in
-				    analytics_pbi_fact_renewals
+				    Typed
 
 	annotation PBI_ResultType = Table
 

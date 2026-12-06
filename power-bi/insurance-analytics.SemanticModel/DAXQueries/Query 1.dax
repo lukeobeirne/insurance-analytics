@@ -1,0 +1,314 @@
+
+EVALUATE
+VAR Checks =
+    UNION (
+        ROW (
+            "Control", "2025 written premium",
+            "Actual", CALCULATE ( [Written Premium], 'Dim Year'[year] = 2025 ),
+            "Expected", 60853444.36,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 earned premium",
+            "Actual", CALCULATE ( [Earned Premium], 'Dim Year'[year] = 2025 ),
+            "Expected", 52628577.87,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 incurred",
+            "Actual", CALCULATE ( [Accounting Total Incurred], 'Dim Year'[year] = 2025 ),
+            "Expected", 38752052.40,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 expenses",
+            "Actual", CALCULATE ( [Total Underwriting Expenses], 'Dim Year'[year] = 2025 ),
+            "Expected", 14810151.43,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 underwriting result",
+            "Actual", CALCULATE ( [Underwriting Result], 'Dim Year'[year] = 2025 ),
+            "Expected", -933625.96,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 combined ratio",
+            "Actual", CALCULATE ( [Combined Ratio], 'Dim Year'[year] = 2025 ),
+            "Expected", DIVIDE ( 38752052.40 + 14810151.43, 52628577.87 ),
+            "Tolerance", 0.00000001
+        ),
+        ROW (
+            "Control", "2025 previous-year premium",
+            "Actual", CALCULATE ( [Earned Premium PY], 'Dim Year'[year] = 2025 ),
+            "Expected", 35825698.26,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 result change",
+            "Actual", CALCULATE ( [Underwriting Result YoY Change], 'Dim Year'[year] = 2025 ),
+            "Expected", -4546077.24,
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2025 accident claims",
+            "Actual", CALCULATE ( [Reported Claim Count], 'Dim Year'[year] = 2025 ),
+            "Expected", 1593,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 detailed claims",
+            "Actual", CALCULATE ( [Detailed Claim Count], 'Dim Year'[year] = 2025 ),
+            "Expected", 1593,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 accident exposure",
+            "Actual", CALCULATE ( [Accident Earned Exposure], 'Dim Year'[year] = 2025 ),
+            "Expected", 19717.991781,
+            "Tolerance", 0.00001
+        ),
+        ROW (
+            "Control", "2025 claim severity",
+            "Actual", CALCULATE ( [Claim Severity], 'Dim Year'[year] = 2025 ),
+            "Expected", DIVIDE ( 30712062.83, 1593 ),
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "2025 comparable claims",
+            "Actual", CALCULATE ( [Comparable Claims], 'Dim Year'[year] = 2025 ),
+            "Expected", 850,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 comparable pure premium",
+            "Actual", CALCULATE ( [Comparable Pure Premium], 'Dim Year'[year] = 2025 ),
+            "Expected", 1701.21,
+            "Tolerance", 0.005
+        ),
+        ROW (
+            "Control", "2025 submissions",
+            "Actual", CALCULATE ( [Submissions], 'Dim Year'[year] = 2025 ),
+            "Expected", 31000,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 binds",
+            "Actual", CALCULATE ( [Bound Submissions], 'Dim Year'[year] = 2025 ),
+            "Expected", 9323,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 pending submissions",
+            "Actual", CALCULATE ( [Pending Submissions], 'Dim Year'[year] = 2025 ),
+            "Expected", 2164,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 comparable acquisition",
+            "Actual", CALCULATE ( [Comparable Submissions], 'Dim Year'[year] = 2025 ),
+            "Expected", 23195,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 comparable quote-to-bind",
+            "Actual", CALCULATE ( [Comparable Quote-to-Bind Rate], 'Dim Year'[year] = 2025 ),
+            "Expected", DIVIDE ( 7733, 16546 ),
+            "Tolerance", 0.00000001
+        ),
+        ROW (
+            "Control", "2025 comparable new-business claims",
+            "Actual", CALCULATE ( [Cohort New Business Claims], 'Dim Year'[year] = 2025 ),
+            "Expected", 95,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 comparable new-business loss ratio",
+            "Actual", CALCULATE ( [Cohort New Business Loss Ratio], 'Dim Year'[year] = 2025 ),
+            "Expected", 0.4353,
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "2025 eligible renewals",
+            "Actual", CALCULATE ( [Eligible Renewals], 'Dim Year'[year] = 2025 ),
+            "Expected", 16711,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 pending renewals",
+            "Actual", CALCULATE ( [Pending Renewals], 'Dim Year'[year] = 2025 ),
+            "Expected", 49,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 policy retention",
+            "Actual", CALCULATE ( [Policy Retention Rate], 'Dim Year'[year] = 2025 ),
+            "Expected", DIVIDE ( 12334, 16662 ),
+            "Tolerance", 0.00000001
+        ),
+        ROW (
+            "Control", "2025 weighted offered premium change",
+            "Actual", CALCULATE ( [Weighted Offered Premium Change], 'Dim Year'[year] = 2025 ),
+            "Expected", 0.0965,
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "2025 opening in force",
+            "Actual", CALCULATE ( [Opening In Force], 'Dim Year'[year] = 2025 ),
+            "Expected", 17190,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 closing in force",
+            "Actual", CALCULATE ( [Closing In Force], 'Dim Year'[year] = 2025 ),
+            "Expected", 22057,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 policy movement balance",
+            "Actual", CALCULATE ( [Policy Movement Balance], 'Dim Year'[year] = 2025 ),
+            "Expected", 0,
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2025 annual cancellation rate",
+            "Actual", CALCULATE ( [Annual Cancellation Rate], 'Dim Year'[year] = 2025 ),
+            "Expected", DIVIDE ( 1026, 39760 ),
+            "Tolerance", 0.00000001
+        ),
+        ROW (
+            "Control", "2025 AB commercial combined ratio",
+            "Actual",
+                CALCULATE (
+                    [Combined Ratio],
+                    'Dim Year'[year] = 2025,
+                    'Dim Region'[province_code] = "AB",
+                    'Dim Product'[product_code] = "COMM_PROP"
+                ),
+            "Expected", 1.5112,
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "2025 ON commercial combined ratio",
+            "Actual",
+                CALCULATE (
+                    [Combined Ratio],
+                    'Dim Year'[year] = 2025,
+                    'Dim Region'[province_code] = "ON",
+                    'Dim Product'[product_code] = "COMM_PROP"
+                ),
+            "Expected", 1.4289,
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "2025 BC condo combined ratio",
+            "Actual",
+                CALCULATE (
+                    [Combined Ratio],
+                    'Dim Year'[year] = 2025,
+                    'Dim Region'[province_code] = "BC",
+                    'Dim Product'[product_code] = "CONDO"
+                ),
+            "Expected", 0.6835,
+            "Tolerance", 0.00005
+        ),
+        ROW (
+            "Control", "Broker-filtered profitability blocked",
+            "Actual",
+                CALCULATE (
+                    [Combined Ratio],
+                    'Dim Broker'[broker_code] = "BR034"
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "Risk-filtered profitability blocked",
+            "Actual",
+                CALCULATE (
+                    [Written Premium],
+                    'Dim Risk'[risk_segment] = "high"
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "Month-filtered comparable claims blocked",
+            "Actual",
+                CALCULATE (
+                    [Comparable Pure Premium],
+                    'Dim Month'[month_number] = 1
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "Month-filtered annual cancellation blocked",
+            "Actual",
+                CALCULATE (
+                    [Annual Cancellation Rate],
+                    'Dim Month'[month_number] = 1
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "2022 previous-year unavailable",
+            "Actual", CALCULATE ( [Earned Premium PY], 'Dim Year'[year] = 2022 ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "Noncontiguous growth bridge blocked",
+            "Actual",
+                CALCULATE (
+                    [Opening In Force],
+                    'Dim Year'[year] = 2025,
+                    TREATAS ( { 1, 3 }, 'Dim Month'[month_number] )
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        ),
+        ROW (
+            "Control", "January previous-year period alignment",
+            "Actual",
+                CALCULATE (
+                    [Earned Premium PY],
+                    'Dim Year'[year] = 2025,
+                    'Dim Month'[month_number] = 1
+                ),
+            "Expected",
+                CALCULATE (
+                    [Earned Premium],
+                    'Dim Year'[year] = 2024,
+                    'Dim Month'[month_number] = 1
+                ),
+            "Tolerance", 0.001
+        ),
+        ROW (
+            "Control", "2022 zero-opening growth denominator",
+            "Actual",
+                CALCULATE (
+                    [In Force Growth Rate],
+                    'Dim Year'[year] = 2022
+                ),
+            "Expected", BLANK (),
+            "Tolerance", 0
+        )
+    )
+RETURN
+    ADDCOLUMNS (
+        Checks,
+        "Status",
+            IF (
+                ( ISBLANK ( [Actual] ) && ISBLANK ( [Expected] ) )
+                    || (
+                        NOT ISBLANK ( [Actual] )
+                            && NOT ISBLANK ( [Expected] )
+                            && ABS ( [Actual] - [Expected] ) <= [Tolerance]
+                    ),
+                "PASS",
+                "FAIL"
+            )
+    )
+ORDER BY [Status], [Control]
