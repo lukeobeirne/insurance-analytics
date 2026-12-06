@@ -1,4 +1,4 @@
-﻿# Insurance Analytics
+# Insurance Analytics
 
 A simulated Canadian property and casualty insurance analytics project focused on portfolio performance, claims experience, underwriting performance, retention and management decision support.
 
@@ -17,3 +17,8 @@ A simulated Canadian property and casualty insurance analytics project focused o
 Under development.
 
 This project uses synthetic insurance data and does not represent actual insurer performance or professional employment experience.
+
+## Project documentation
+
+- [Project scope](docs/project-scope.md)
+- [Analytical investigation plan](docs/investigation-plan.md)
