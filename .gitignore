@@ -1,0 +1,38 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+
+# Local working files
+private/
+*.log
+*.tmp
+
+# Generated data
+data/raw/*
+!data/raw/.gitkeep
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# Power BI local files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Operating system and Office files
+.DS_Store
+Thumbs.db
+~$*
