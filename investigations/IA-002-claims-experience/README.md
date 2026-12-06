@@ -153,6 +153,8 @@ Financial decomposition is descriptive rather than causal.
 
 ## Status
 
-Analytical investigation in progress.
+Claims investigation completed.
 
-Verified findings and management recommendations will be documented after reviewing the analytical outputs.
+The [management report](management-report.md) documents verified claims drivers, comparable development-age findings, financial development and prioritized management recommendations.
+
+Related underwriting hypotheses will be investigated through IA-003.
