@@ -57,6 +57,10 @@ The initial implementation will exclude bound policies with inception after the 
 
 This simplifies historical acquisition and policy reconciliation.
 
+Candidates whose proposed inception falls after valuation are retained as pending submissions, without a recorded bind event. This deliberately simplifies the distinction between bound and incepted business at the reporting cutoff.
+
+Broker submission volumes use a simulated lognormal distribution. Premium variation includes a persistent policy-level pricing factor.
+
 Do not force the number of bound policies to match a predetermined total.
 
 ## Customers and policies
@@ -159,7 +163,9 @@ The configured premium change sensitivity is a simulation parameter, not an esti
 
 Generate a subsequent policy term only when renewal is successful.
 
-For simplicity, renewal decisions may be recorded on the renewal due date.
+Resolved renewal decisions are recorded on the renewal due date.
+
+A 15% pending probability applies to eligible renewals due within the final seven calendar days of the valuation period. This creates an illustrative unresolved cohort.
 
 Customer nonrenewals receive a renewal offer.
 
