@@ -1,0 +1,177 @@
+{
+    "seed": 42,
+    "currency": "CAD",
+    "history_start": "2022-01-01",
+    "reporting_start": "2023-01-01",
+    "valuation_date": "2025-12-31",
+    "broker_count": 50,
+    "submission_counts": {
+        "2022": 18000,
+        "2023": 23000,
+        "2024": 28000,
+        "2025": 31000
+    },
+    "products": {
+        "HOME": {
+            "weight": 0.55,
+            "insurance_line": "personal",
+            "base_annual_premium": 1800,
+            "base_insured_value": 650000,
+            "base_deductible": 1000,
+            "annual_claim_frequency": 0.09,
+            "mean_gross_claim_severity": 11000,
+            "commission_rate": 0.15,
+            "annual_underwriting_cost": 120,
+            "annual_administration_cost": 150
+        },
+        "CONDO": {
+            "weight": 0.25,
+            "insurance_line": "personal",
+            "base_annual_premium": 850,
+            "base_insured_value": 150000,
+            "base_deductible": 500,
+            "annual_claim_frequency": 0.07,
+            "mean_gross_claim_severity": 6500,
+            "commission_rate": 0.15,
+            "annual_underwriting_cost": 80,
+            "annual_administration_cost": 100
+        },
+        "COMM_PROP": {
+            "weight": 0.20,
+            "insurance_line": "commercial",
+            "base_annual_premium": 5500,
+            "base_insured_value": 1800000,
+            "base_deductible": 2500,
+            "annual_claim_frequency": 0.12,
+            "mean_gross_claim_severity": 26000,
+            "commission_rate": 0.18,
+            "annual_underwriting_cost": 350,
+            "annual_administration_cost": 250
+        }
+    },
+    "regions": {
+        "BC": {
+            "weight": 0.30,
+            "premium_multiplier": 1.10,
+            "frequency_multiplier": 1.05
+        },
+        "AB": {
+            "weight": 0.25,
+            "premium_multiplier": 1.05,
+            "frequency_multiplier": 1.10
+        },
+        "SK": {
+            "weight": 0.10,
+            "premium_multiplier": 0.90,
+            "frequency_multiplier": 0.95
+        },
+        "MB": {
+            "weight": 0.10,
+            "premium_multiplier": 0.90,
+            "frequency_multiplier": 0.95
+        },
+        "ON": {
+            "weight": 0.25,
+            "premium_multiplier": 1.00,
+            "frequency_multiplier": 1.00
+        }
+    },
+    "risk_segments": {
+        "low": {
+            "weight": 0.25,
+            "premium_multiplier": 0.80,
+            "frequency_multiplier": 0.65,
+            "severity_multiplier": 0.85
+        },
+        "standard": {
+            "weight": 0.60,
+            "premium_multiplier": 1.00,
+            "frequency_multiplier": 1.00,
+            "severity_multiplier": 1.00
+        },
+        "high": {
+            "weight": 0.15,
+            "premium_multiplier": 1.45,
+            "frequency_multiplier": 1.65,
+            "severity_multiplier": 1.25
+        }
+    },
+    "annual_premium_index": {
+        "2022": 1.00,
+        "2023": 1.05,
+        "2024": 1.11,
+        "2025": 1.18
+    },
+    "annual_claim_severity_index": {
+        "2022": 1.00,
+        "2023": 1.06,
+        "2024": 1.13,
+        "2025": 1.21
+    },
+    "underwriting": {
+        "base_quote_probability": 0.75,
+        "base_bind_given_quote_probability": 0.48,
+        "high_risk_quote_multiplier": 0.75,
+        "high_risk_bind_multiplier": 0.85,
+        "maximum_quote_delay_days": 14,
+        "maximum_decision_delay_days": 30,
+        "maximum_bind_to_inception_days": 30,
+        "existing_customer_probability": 0.14,
+        "broker_conversion_variation": 0.15
+    },
+    "policy_lifecycle": {
+        "annual_cancellation_probability": 0.05,
+        "endorsement_probability": 0.18,
+        "base_customer_nonrenewal_probability": 0.15,
+        "base_insurer_nonrenewal_probability": 0.04,
+        "high_risk_nonrenewal_multiplier": 1.50,
+        "broker_change_probability": 0.04,
+        "risk_segment_change_probability": 0.07,
+        "annual_insured_value_growth": 0.04,
+        "premium_change_retention_sensitivity": 0.50
+    },
+    "claims": {
+        "severity_lognormal_sigma": 0.95,
+        "large_loss_probability": 0.025,
+        "large_loss_multiplier": 8.0,
+        "zero_indemnity_probability": 0.04,
+        "initial_reserve_variation": 0.25,
+        "lae_rate": 0.10,
+        "maximum_reporting_delay_days": 120,
+        "maximum_settlement_duration_days": 540,
+        "cause_weights": {
+            "water_damage": 0.38,
+            "weather": 0.30,
+            "theft": 0.14,
+            "fire": 0.08,
+            "other": 0.10
+        }
+    },
+    "scenario_effects": [
+        {
+            "id": "S01",
+            "product": "COMM_PROP",
+            "province": "AB",
+            "start_year": 2024,
+            "end_year": 2025,
+            "claim_frequency_multiplier": 1.35
+        },
+        {
+            "id": "S02",
+            "product": "HOME",
+            "province": "ON",
+            "cause_of_loss": "water_damage",
+            "start_year": 2025,
+            "end_year": 2025,
+            "claim_severity_multiplier": 1.55
+        },
+        {
+            "id": "S03",
+            "product": "CONDO",
+            "province": "BC",
+            "start_year": 2024,
+            "end_year": 2025,
+            "customer_nonrenewal_multiplier": 1.35
+        }
+    ]
+}

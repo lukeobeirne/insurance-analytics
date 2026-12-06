@@ -38,7 +38,9 @@ For each premium transaction:
     Allocated premium = Transaction amount
                         * Eligible days / Effective period days
 
-Use daily pro-rata earning with a deterministic cent-rounding rule.
+Use daily pro-rata earning with cumulative rounding to cents using the half-up convention. Interval earnings equal the difference between rounded cumulative earnings at the interval boundaries.
+
+For cancellation credits, reverse the remaining earning schedule of the original transactions. Do not independently prorate the aggregate cancellation credit, as this may introduce residual earning after coverage terminates.
 
 Allocate rounding residuals so full-period earnings reconcile exactly to each transaction amount.
 

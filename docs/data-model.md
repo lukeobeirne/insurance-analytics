@@ -267,7 +267,7 @@ This is a derived analytical table.
 
 Earned premium is calculated by allocating signed premium transactions over their respective effective periods.
 
-Cancellation credits offset premium that would otherwise be earned after cancellation.
+Cancellation credits reverse the remaining original earning schedule exactly, including cent-rounding effects, so no premium remains earned after cancellation.
 
 Exposure is calculated independently from active coverage dates.
 
