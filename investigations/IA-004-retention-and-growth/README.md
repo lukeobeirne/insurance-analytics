@@ -182,6 +182,8 @@ Retention and premium growth do not independently establish profitability or sus
 
 ## Status
 
-Analytical investigation in progress.
+Retention and portfolio growth investigation completed.
 
-Verified findings and management recommendations will be documented after reviewing the analytical outputs.
+The [management report](management-report.md) documents verified retention, nonrenewal, premium change, cancellation and portfolio growth findings.
+
+All four core analytical investigations are complete.
