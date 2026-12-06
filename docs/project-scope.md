@@ -78,25 +78,34 @@ Expense attribution must be supported by documented allocation rules.
 
 The project uses deterministic synthetic data.
 
-Provisional scale:
+Implemented canonical dataset:
 
-| Entity | Target records |
+| Entity | Records |
 |---|---:|
-| Customers | 30,000 |
-| Policies | 35,000 |
-| Policy terms | 75,000 |
-| Underwriting submissions | 100,000 |
-| Premium transactions | 150,000 |
-| Monthly premium and exposure records | 750,000 |
-| Claims | 6,000 |
-| Claim transactions | 25,000 |
+| Products | 3 |
+| Regions | 5 |
 | Brokers | 50 |
+| Customers | 28,123 |
+| Policies | 32,792 |
+| Policy terms | 57,346 |
+| Underwriting submissions | 100,000 |
+| Renewal opportunities | 33,068 |
+| Premium transactions | 67,594 |
+| Claims | 3,867 |
+| Claim transactions | 24,495 |
+| Expense records | 2,160 |
+| Total source records | 349,503 |
+| Derived calendar records | 1,826 |
+| Derived monthly earnings records | 582,413 |
 
-These are generation targets rather than actuarially calibrated assumptions.
+The dataset contains coherent policy histories, premium
+movements, claims experience and renewal outcomes.
 
-The dataset will contain coherent policy histories, premium movements, claims experience, renewal outcomes and realistic analytical variation.
+Generation assumptions are illustrative and are not
+actuarially calibrated.
 
-Synthetic assumptions and deliberately introduced performance patterns must be documented.
+See [Synthetic Data Methodology](synthetic-data-methodology.md)
+for generation assumptions and controlled scenario effects.
 
 ## Technology
 
@@ -106,7 +115,6 @@ Synthetic assumptions and deliberately introduced performance patterns must be d
 - Power Query: reporting data preparation.
 - Power BI: semantic modelling and visualization.
 - DAX: analytical measures.
-- Excel: supplementary analysis and reconciliation.
 - Git and GitHub: version control and publication.
 
 ## Analytical workflow

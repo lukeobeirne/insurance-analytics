@@ -198,15 +198,17 @@ Prior loss experience and subsequent outcomes must not be combined in ways that 
 
 ## Integrated Power BI report
 
-The planned report contains five pages:
+The integrated report contains five pages:
 
 1. Executive Overview.
 2. Portfolio Profitability.
 3. Claims Experience.
-4. Underwriting and Distribution.
-5. Retention and Growth.
+4. Underwriting Performance.
+5. Retention and Portfolio Growth.
 
-All pages use consistent metric definitions and documented filter behavior.
+All pages use consistent metric definitions and documented
+filter behavior. See the [Power BI model documentation](power-bi-model.md)
+for the implemented reporting architecture and filter conventions.
 
 ## Investigation completion requirements
 

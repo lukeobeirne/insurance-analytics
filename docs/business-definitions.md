@@ -276,17 +276,36 @@ Distinct submissions with a bind date on or before valuation.
 
 ### Quote-to-bind conversion
 
+The standard unrestricted denominator is all quoted submissions.
+
     Bound submissions / Quoted submissions
+
+The resolved conversion measure used in IA-003 and
+the Power BI report is:
+
+    Bound submissions / Resolved quoted submissions
 
 ### Submission-to-bind conversion
 
+The standard unrestricted denominator is all submissions.
+
     Bound submissions / All submissions
 
-Recent cohorts may contain unresolved submissions.
+The resolved conversion measure used in IA-003 and
+the Power BI report is:
 
-Report pending volumes and cohort maturity alongside conversion rates.
+    Bound submissions / Resolved submissions
 
-When comparing resolved cohorts, explicitly identify the restricted population.
+A resolved submission has a non-pending outcome at
+the applicable observation date.
+
+Pending submissions are excluded from resolved conversion
+denominators, but remain in submission counts and quote-rate
+denominators.
+
+Report pending volumes and cohort maturity alongside
+conversion rates. Identify the denominator convention
+when comparing results.
 
 ### New business policy count
 

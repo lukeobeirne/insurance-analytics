@@ -31,7 +31,7 @@ The month dimension is a monthly reporting calendar, not a contiguous daily date
 
 Do not mark it as a standard daily date table or assume daily time-intelligence functions are appropriate.
 
-## Facts
+## Base reporting facts
 
 | Power BI table | PostgreSQL view | Grain |
 |---|---|---|
@@ -60,9 +60,9 @@ Create active one-to-many relationships with single-direction filtering from dim
 | Dim Month | Fact Renewals | renewal_month |
 | Dim Month | Fact Policy Movements | month_start |
 
-Connect Dim Product and Dim Region to all seven facts using their matching keys.
+Connect Dim Product and Dim Region to all seven base reporting facts using their matching keys.
 
-Connect Dim Broker and Dim Risk to every fact except Fact Profitability.
+Connect Dim Broker and Dim Risk to every base reporting fact except Fact Profitability. Comparable-cohort relationships are specified separately below.
 
 Do not create direct fact-to-fact relationships.
 
@@ -163,19 +163,34 @@ Disable automatic date/time tables.
 
 Do not sum identifiers, ratios, insured values or initial premiums across incompatible reporting populations.
 
-## Planned report pages
+## Implemented report pages
 
-1. Executive Overview.
-2. Portfolio Profitability.
-3. Claims Experience.
-4. Underwriting and Distribution.
-5. Retention and Growth.
+The report contains 59 visuals across five pages,
+using a consistent 1600 x 900 canvas and visual identity.
 
-Use synchronized year, product and province filters where appropriate.
+| Page | Default years | Available page filters |
+|---|---|---|
+| Executive Overview | 2023-2025; headline KPIs and segment matrix fixed to 2025 | Fixed briefing |
+| Portfolio Profitability | 2025 | Year, product, province |
+| Claims Experience | 2023-2025 | Year, product, province |
+| Underwriting Performance | 2023-2025 | Year, product, province, broker, risk |
+| Retention and Portfolio Growth | 2025 | Year, product, province |
 
-Broker and risk filters belong only on pages and visuals with compatible fact grains.
+Investigation pages use independent page-level filters.
+Cross-visual filtering and highlighting are disabled
+to preserve consistent analytical context.
 
-Claims comparisons must identify their reporting basis and valuation.
+The Executive Overview combines historical trends with
+fixed 2025 headline metrics and management commentary.
+
+Claims comparisons distinguish common-valuation accident
+experience from fixed-development-age comparisons.
+
+The underwriting page distinguishes acquisition cohorts
+from subsequent new-business coverage cohorts.
+
+The retention page preserves calendar-boundary in-force
+snapshots and contiguous-period movement calculations.
 
 ## Validation
 
@@ -183,15 +198,37 @@ The Power BI interface inherits the independently reconciled SQL analytical laye
 
 The reporting validation script checks dimension keys, fact populations, relationship coverage and financial control totals.
 
-Power BI measures and visual filter behaviour require additional reconciliation after the model is imported.
+The implemented semantic model contains six dimensions,
+ten facts, 47 relationships and 154 measures.
 
-The reporting interface is not evidence that Power BI implementation itself has been completed.
+The integrated structural audit verified:
+
+- Five report pages and 59 visuals.
+- 183 direct model field references.
+- 416 disabled visual interactions.
+- No overlapping or out-of-bounds visual containers.
+
+The saved DAX reconciliation queries contain 48 controls
+covering financial results, claims, acquisition, renewal,
+portfolio movements, historical comparisons and filter
+compatibility.
+
+All 48 controls passed during development and integrated
+validation. The supplementary eight controls also passed
+after the final refresh.
+
+These tests validate selected reporting contexts rather
+than every possible combination of measures and filters.
 
 ## Implementation
 
 - [Reporting source views](../sql/views/06_power_bi_sources.sql)
 - [Reporting source validation](../sql/validation/08_power_bi_checks.sql)
 - [Business definitions](business-definitions.md)
+- [Power BI project](../power-bi/insurance-analytics.pbip)
+- [Report theme](../power-bi/insurance-analytics-theme.json)
+- [Primary DAX reconciliation](../power-bi/insurance-analytics.SemanticModel/DAXQueries/Query%201.dax)
+- [Supplementary DAX reconciliation](../power-bi/insurance-analytics.SemanticModel/DAXQueries/Query%202.dax)
 
 The database interface contains synthetic insurance records only.
 
