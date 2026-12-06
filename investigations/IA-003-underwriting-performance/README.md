@@ -137,6 +137,8 @@ Historical reported experience cannot establish prospective pricing adequacy or 
 
 ## Status
 
-Analytical investigation in progress.
+Underwriting and distribution investigation completed.
 
-Verified findings and recommendations will be documented after reviewing the analytical outputs.
+The [management report](management-report.md) documents verified acquisition, risk selection, distribution and subsequent claims experience findings.
+
+Related retention and portfolio growth questions will be investigated through IA-004.
