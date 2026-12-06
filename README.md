@@ -32,3 +32,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Claims experience analytical layer](docs/claims-experience.md)
 - [Underwriting and distribution analytical layer](docs/underwriting-performance.md)
 - [Retention and portfolio growth analytical layer](docs/retention-and-growth.md)
+- [Power BI semantic model](docs/power-bi-model.md)
