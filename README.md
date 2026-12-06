@@ -27,3 +27,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Database data dictionary](docs/data-dictionary.csv)
 - [Synthetic data methodology](docs/synthetic-data-methodology.md)
 - [Source data ingestion](docs/ingestion.md)
+- [Analytical transformations](docs/analytical-transformations.md)
