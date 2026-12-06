@@ -190,7 +190,13 @@ Use product-specific annual occurrence rates adjusted for:
 - Risk segment.
 - Applicable scenario effects.
 
-Use a suitable count distribution to permit zero, one or multiple claims per policy term.
+Use a Poisson count distribution to permit zero, one or multiple claims per policy term.
+
+Split observed active coverage into calendar-year intervals before generating claim counts. This ensures that annual scenario effects and leap-year exposure denominators apply correctly.
+
+Within each interval, sample accident dates uniformly over active coverage days. Seasonal claim occurrence is not explicitly modelled in the initial implementation.
+
+Use a separate deterministic random stream for claims generation.
 
 Claim accident dates must occur during active coverage.
 
@@ -218,11 +224,25 @@ Gross severity parameters precede deductibles, limits and large-loss adjustments
 
 ## Claim development
 
-Generate reporting delays and settlement durations.
+Generate reporting delays and settlement durations using triangular distributions.
+
+Reporting delays range from zero to the configured maximum, with a mode of zero days.
+
+Settlement durations range from one day to the configured maximum, with a mode of 30 days.
+
+LAE is calculated as the greater of CAD 150 and the configured percentage of simulated indemnity. This introduces handling costs for zero-indemnity claims.
 
 Create initial case reserves when claims are reported.
 
 Generate subsequent payments and signed reserve movements.
+
+Claims with settlement durations of at least 30 days have a 45% probability of an intermediate payment. The intermediate payment represents 20% to 60% of the simulated settlement amount.
+
+Initial case reserve estimates vary around simulated settlement amounts using the configured reserve variation. Indemnity reserves are capped at the simplified insured value limit.
+
+At intermediate payment, revise the outstanding case reserve to the remaining simulated settlement amount. At closure, pay any remaining balance and release outstanding reserves.
+
+The simplified development model does not represent actuarially calibrated payment or reserving patterns.
 
 Initial reserves may differ from eventual settlement amounts.
 
