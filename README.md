@@ -26,3 +26,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Business definitions](docs/business-definitions.md)
 - [Database data dictionary](docs/data-dictionary.csv)
 - [Synthetic data methodology](docs/synthetic-data-methodology.md)
+- [Source data ingestion](docs/ingestion.md)
