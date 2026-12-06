@@ -77,6 +77,22 @@
         },
         "type": "Categorical",
         "howCreated": "User"
+      },
+      {
+        "name": "Filter44c7ad7e67e74647b967",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Region"
+              }
+            },
+            "Property": "province_name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
       }
     ]
   },

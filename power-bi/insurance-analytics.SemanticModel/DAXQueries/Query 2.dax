@@ -1,0 +1,115 @@
+
+EVALUATE
+VAR Segments =
+    SUMMARIZECOLUMNS (
+        'Dim Product'[product_name],
+        'Dim Region'[province_code],
+        TREATAS ( { 2025 }, 'Dim Year'[year] ),
+        "MovementBalance", COALESCE ( [Policy Movement Balance], 999999 ),
+        "ClaimDifference",
+            COALESCE ( [Reported Claim Count], 0 )
+                - COALESCE ( [Detailed Claim Count], 0 )
+    )
+VAR Checks =
+    UNION (
+        ROW (
+            "Control", "2025 segment movement imbalances",
+            "Actual",
+                COALESCE (
+                    COUNTROWS (
+                        FILTER ( Segments, [MovementBalance] <> 0 )
+                    ),
+                    0
+                ),
+            "Expected", 0
+        ),
+        ROW (
+            "Control", "2025 segment claim-count mismatches",
+            "Actual",
+                COALESCE (
+                    COUNTROWS (
+                        FILTER ( Segments, [ClaimDifference] <> 0 )
+                    ),
+                    0
+                ),
+            "Expected", 0
+        ),
+        ROW (
+            "Control", "2025 Alberta opening in force",
+            "Actual",
+                CALCULATE (
+                    [Opening In Force],
+                    'Dim Year'[year] = 2025,
+                    'Dim Region'[province_code] = "AB"
+                ),
+            "Expected", 4299
+        ),
+        ROW (
+            "Control", "2025 Alberta closing in force",
+            "Actual",
+                CALCULATE (
+                    [Closing In Force],
+                    'Dim Year'[year] = 2025,
+                    'Dim Region'[province_code] = "AB"
+                ),
+            "Expected", 5573
+        ),
+        ROW (
+            "Control", "2025 year-end snapshot alignment",
+            "Actual",
+                CALCULATE (
+                    [Closing In Force],
+                    'Dim Year'[year] = 2025,
+                    'Dim Month'[month_number] = 12
+                ),
+            "Expected", 22057
+        ),
+        ROW (
+            "Control", "2025 comparable submissions across brokers",
+            "Actual",
+                CALCULATE (
+                    SUMX (
+                        VALUES ( 'Dim Broker'[broker_code] ),
+                        [Comparable Submissions]
+                    ),
+                    'Dim Year'[year] = 2025
+                ),
+            "Expected", 23195
+        ),
+        ROW (
+            "Control", "2025 comparable binds across risk segments",
+            "Actual",
+                CALCULATE (
+                    SUMX (
+                        VALUES ( 'Dim Risk'[risk_segment] ),
+                        [Comparable Bound Submissions]
+                    ),
+                    'Dim Year'[year] = 2025
+                ),
+            "Expected", 7733
+        ),
+        ROW (
+            "Control", "2025 new-business terms across brokers",
+            "Actual",
+                CALCULATE (
+                    SUMX (
+                        VALUES ( 'Dim Broker'[broker_code] ),
+                        [Cohort New Business Terms]
+                    ),
+                    'Dim Year'[year] = 2025
+                ),
+            "Expected", 2530
+        )
+    )
+RETURN
+    ADDCOLUMNS (
+        Checks,
+        "Status",
+            IF (
+                NOT ISBLANK ( [Actual] )
+                    && [Actual] = [Expected],
+                "PASS",
+                "FAIL"
+            )
+    )
+ORDER BY [Status], [Control]
