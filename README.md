@@ -28,3 +28,4 @@ This project uses synthetic insurance data and does not represent actual insurer
 - [Synthetic data methodology](docs/synthetic-data-methodology.md)
 - [Source data ingestion](docs/ingestion.md)
 - [Analytical transformations](docs/analytical-transformations.md)
+- [Portfolio profitability analytical layer](docs/portfolio-profitability.md)
