@@ -116,7 +116,13 @@ Use exact decimal monetary amounts.
 
 Generate issuance transactions for each policy term.
 
-Generate a limited number of signed endorsement adjustments during active coverage.
+Generate at most one signed endorsement adjustment per policy term, subject to the configured endorsement probability.
+
+Propose endorsement dates within the scheduled term and retain only events occurring during observed active coverage.
+
+Endorsement amounts range from 3% to 15% of remaining issuance premium, with a 35% probability of a negative adjustment.
+
+Use a separate deterministic random stream for premium transactions so premium generation does not alter previously generated policy histories.
 
 Endorsements are effective prospectively and apply to the remaining scheduled term.
 
