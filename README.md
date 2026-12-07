@@ -161,7 +161,7 @@ as ultimate profitability or actuarial estimates.
 This is a simulated analytical project, not actual
 insurance employment experience.
 
-The project was developed with substantial AI assistance,
+The project was developed with AI assistance,
 with local execution, quantitative reconciliation and
 report validation throughout development.
 
