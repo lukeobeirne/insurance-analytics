@@ -9,6 +9,19 @@ claims experience, underwriting performance, policy
 retention and portfolio growth using a shared relational
 dataset and independently validated analytical measures.
 
+## Report preview
+
+[View the complete five-page report (PDF)](docs/insurance-analytics.pdf)
+
+![Executive Overview](docs/images/01-executive-overview.png)
+
+Explore the remaining report pages:
+
+- [Portfolio Profitability](docs/images/02-portfolio-profitability.png)
+- [Claims Experience](docs/images/03-claims-experience.png)
+- [Underwriting Performance](docs/images/04-underwriting-performance.png)
+- [Retention and Portfolio Growth](docs/images/05-retention-and-growth.png)
+
 ## Business context
 
 The portfolio covers homeowners, condominium and
